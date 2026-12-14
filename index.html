@@ -4,21 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EMIRA · FFyB-UBA</title>
+<meta name="description" content="EMIRA – Equipo MALDI-TOF para la Identificación de Resistencia Antimicrobiana. IBaViM, Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires.">
+<link rel="icon" href="assets/emira/emira-icono.svg" type="image/svg+xml">
 <style>
-  :root { color-scheme: light dark; --bg: #ffffff; --fg: #1d2430; --muted: #5b6575; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0f141b; --fg: #e8edf3; --muted: #9aa6b5; } }
-  html, body { height: 100%; margin: 0; }
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #10201F; --muted: #5b6575; --line: #e3e8ec; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f141b; --fg: #e8edf3; --muted: #9aa6b5; --line: #26303b; } }
+  html, body { margin: 0; }
   body { background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-         display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 16px; }
-  h1 { font-size: 2.4rem; margin: 0 0 .4rem; letter-spacing: .04em; }
-  p { margin: .3rem 0; color: var(--muted); }
+         min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px 16px; box-sizing: border-box; }
+  main { max-width: 720px; }
+  .logo img { width: 220px; height: auto; }
+  .lema { margin: .6rem 0 0; font-size: 1.05rem; }
+  .inst { margin: .3rem 0 0; color: var(--muted); font-size: .95rem; }
+  h2 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 2.4rem 0 1rem; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 24px; }
+  li { padding: 8px 0; border-top: 1px solid var(--line); }
+  li b { display: block; font-weight: 600; }
+  li span { color: var(--muted); font-size: .9rem; }
+  .obra { margin-top: 2.6rem; color: var(--muted); }
 </style>
 </head>
 <body>
   <main>
-    <h1>EMIRA</h1>
-    <p>IBaViM · Cátedra de Microbiología · Facultad de Farmacia y Bioquímica · Universidad de Buenos Aires</p>
-    <p>Página en construcción.</p>
+    <div class="logo">
+      <picture>
+        <source srcset="assets/emira/emira-animado-oscuro.svg" media="(prefers-color-scheme: dark)">
+        <img src="assets/emira/emira-animado-claro.svg" alt="EMIRA">
+      </picture>
+    </div>
+    <p class="lema">Equipo MALDI-TOF para la Identificación de Resistencia Antimicrobiana</p>
+    <p class="inst">IBaViM · Cátedra de Microbiología · Facultad de Farmacia y Bioquímica · Universidad de Buenos Aires</p>
+
+    <h2>Integrantes</h2>
+    <ul>
+      <li><b>José Alejandro Di Conza</b><span>Director</span></li>
+      <li><b>Roque Figueroa-Espinosa</b><span>Integrante</span></li>
+      <li><b>Jerson Andrés Martínez</b><span>Tesista doctoral</span></li>
+      <li><b>Ezequiel Nuske</b><span>Integrante</span></li>
+      <li><b>Lautaro Barraza</b><span>Integrante</span></li>
+      <li><b>Lucía Rago</b><span>Integrante</span></li>
+    </ul>
+
+    <h2>Colaboradores</h2>
+    <ul>
+      <li><b>Gabriel Gutkind</b><span>Colaborador</span></li>
+      <li><b>Agustina Costa</b><span>Colaboradora</span></li>
+    </ul>
+
+    <p class="obra">Página en construcción.</p>
   </main>
 </body>
 </html>
