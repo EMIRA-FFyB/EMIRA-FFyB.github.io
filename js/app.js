@@ -29,14 +29,15 @@
     ['teaching', 'Tesis', 'Theses'],
     ['contact', 'Contacto', 'Contact'],
   ];
-  // Mientras las demás secciones se revisan, solo se publica el inicio: el menú las muestra en gris con «Próximamente».
-  // Para habilitarlas, poner SOLO_INICIO = false.
+  // Mientras las demás secciones se revisan, solo se publican las de ABIERTAS: el menú muestra el resto en gris con «Próximamente».
+  // Para habilitar todas, poner SOLO_INICIO = false.
   var SOLO_INICIO = true;
-  function moreLink(id, text) { return SOLO_INICIO ? '' : '<a class="more" href="#' + id + '">' + text + ' →</a>'; }
+  var ABIERTAS = ['home', 'contact'];
+  function abierta(id) { return !SOLO_INICIO || ABIERTAS.indexOf(id) >= 0; }
+  function moreLink(id, text) { return abierta(id) ? '<a class="more" href="#' + id + '">' + text + ' →</a>' : ''; }
   function current() {
-    if (SOLO_INICIO) return 'home';
     var h = location.hash.replace('#', '');
-    return PAGES.some(function (p) { return p[0] === h; }) ? h : 'home';
+    return abierta(h) && PAGES.some(function (p) { return p[0] === h; }) ? h : 'home';
   }
 
   // ---------- Piezas compartidas ----------
@@ -302,7 +303,7 @@
       '<div class="card finfig-card">' + finaleSvg() + '<button type="button" class="replay" id="fin-replay" hidden>↻ ' + t('Ver de nuevo', 'Play again') + '</button></div>' +
       '<div class="fin-text"><div class="k">EMIRA</div><h2 class="big">' + t('Analicemos tus espectros', 'Let’s analyse your spectra') + '</h2>' +
       '<p>' + t('Asesoramos a laboratorios clínicos y grupos de investigación en el procesamiento y el análisis de espectros MALDI-TOF, y recibimos propuestas de colaboración y de tesis.', 'We advise clinical laboratories and research groups on processing and analysing MALDI-TOF spectra, and welcome collaboration and thesis proposals.') + '</p>' +
-      '<div class="btns"><a class="btn p" href="' + (SOLO_INICIO ? 'mailto:' + MT_CONTACT : '#contact') + '">' + t('Contacto', 'Contact') + ' →</a><a class="btn s" href="mailto:' + MT_CONTACT + '">' + MT_CONTACT + '</a></div></div></div></section>';
+      '<div class="btns"><a class="btn p" href="#contact">' + t('Contacto', 'Contact') + ' →</a><a class="btn s" href="mailto:' + MT_CONTACT + '">' + MT_CONTACT + '</a></div></div></div></section>';
   }
   function ease(x) { return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x); }
   function seg(p, a, b) { return ease((p - a) / (b - a)); }
@@ -415,7 +416,7 @@
       '<p class="lede">' + t('Detectamos mecanismos de resistencia antimicrobiana a partir del espectro MALDI-TOF de rutina, desarrollamos herramientas abiertas para leerlo y analizarlo, y asesoramos a laboratorios clínicos y grupos de investigación en el procesamiento y el análisis de sus espectros.',
         'We detect antimicrobial-resistance mechanisms from the routine MALDI-TOF spectrum, develop open tools to read and analyse it, and advise clinical laboratories and research groups on processing and analysing their spectra.') + '</p>' +
       (SOLO_INICIO
-        ? '<div class="btns"><button type="button" class="btn p" data-scroll="sec-investigacion">' + t('Ver investigación', 'See research') + '</button><button type="button" class="btn s" data-scroll="sec-herramientas">' + t('Herramientas', 'Tools') + '</button><a class="btn s" href="mailto:' + MT_CONTACT + '">' + t('Contacto', 'Contact') + '</a></div>'
+        ? '<div class="btns"><button type="button" class="btn p" data-scroll="sec-investigacion">' + t('Ver investigación', 'See research') + '</button><button type="button" class="btn s" data-scroll="sec-herramientas">' + t('Herramientas', 'Tools') + '</button><a class="btn s" href="#contact">' + t('Contacto', 'Contact') + '</a></div>'
         : '<div class="btns"><a class="btn p" href="#research">' + t('Ver investigación', 'See research') + '</a><a class="btn s" href="#tools">' + t('Herramientas', 'Tools') + '</a><a class="btn s" href="#contact">' + t('Contacto', 'Contact') + '</a></div>') +
       '</div><div class="logo">' + logos() +
       '<p class="logo-cap">' + t('Equipo MALDI-TOF para la Identificación<br>de Resistencia Antimicrobiana', 'MALDI-TOF team for the identification<br>of antimicrobial resistance') + '</p>' +
@@ -694,7 +695,7 @@
   function navLinks(page) {
     return PAGES.map(function (p) {
       var name = lang === 'es' ? p[1] : p[2];
-      if (SOLO_INICIO && p[0] !== 'home') return '<span class="soon" aria-disabled="true" title="' + t('Próximamente', 'Coming soon') + '">' + name + '<small>' + t('Próximamente', 'Coming soon') + '</small></span>';
+      if (!abierta(p[0])) return '<span class="soon" aria-disabled="true" title="' + t('Próximamente', 'Coming soon') + '">' + name + '<small>' + t('Próximamente', 'Coming soon') + '</small></span>';
       return '<a href="#' + p[0] + '"' + (p[0] === page ? ' class="on" aria-current="page"' : '') + '>' + (lang === 'es' ? p[1] : p[2]) + '</a>';
     }).join('');
   }
@@ -707,7 +708,7 @@
   }
   function draw(scroll) {
     var page = current();
-    if (SOLO_INICIO && location.hash && location.hash !== '#home') history.replaceState(null, '', location.pathname + location.search);
+    if (location.hash && location.hash !== '#' + page) history.replaceState(null, '', location.pathname + location.search);
     root.lang = lang;
     document.getElementById('links').innerHTML = navLinks(page);
     document.getElementById('menu-panel').innerHTML = navLinks(page);
