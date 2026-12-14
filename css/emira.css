@@ -273,7 +273,11 @@ footer .legal { margin-top: 36px; padding-top: 18px; border-top: 1px solid #1E35
   .wrap { padding: 0 20px; }
   .hero .grid, footer .grid, .award, .about, .photo, .contact, .tools, .event { grid-template-columns: 1fr; }
   .hero .grid { gap: 28px; padding-top: 56px; }
-  .hero .logo { justify-self: start; } .hero .logo img { max-width: 200px; }
+  .hero .logo { justify-self: stretch; max-width: none; } .hero .logo img { max-width: 240px; margin: 0 auto; }
+  .hero .logo-cap { font-size: 11px; }
+  .hero .grid > div:first-child { text-align: center; }
+  .hero .lede { margin-left: auto; margin-right: auto; }
+  .hero .btns { justify-content: center; }
   .stats .grid { grid-template-columns: 1fr 1fr; }
   .stats div.s:nth-child(3) { padding-left: 0; border-left: 0; }
   .rows article, .pubs article, .news article, .theses article { grid-template-columns: 1fr; gap: 6px; }
