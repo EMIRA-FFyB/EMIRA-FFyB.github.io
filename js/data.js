@@ -1,0 +1,491 @@
+// EMIRA — contenido verificado (diciembre 2026)
+// Publicaciones: PubMed (DOI de cada registro). Herramientas: registros de Zenodo.
+// Integrantes: autores de MALDI-TAG (Zenodo 10.5281/zenodo.23770115).
+
+const MT_CONTACT = 'equipomladiffyb@gmail.com';
+
+const MT_PEOPLE = [
+  {
+    key: 'diconza',
+    name: 'José Alejandro Di Conza',
+    title: { es: 'Director', en: 'Director' },
+    affil: { es: 'IBaViM, FFyB–UBA · CONICET', en: 'IBaViM, FFyB–UBA · CONICET' },
+    bio: {
+      es: 'Dirige EMIRA. Trabaja en mecanismos de resistencia a β-lactámicos y a colistina en bacilos gramnegativos y en su detección por MALDI-TOF MS.',
+      en: 'Leads EMIRA. Works on β-lactam and colistin resistance mechanisms in Gram-negative bacilli and their detection by MALDI-TOF MS.',
+    },
+    area: 'β-lactamasas · mcr-1 · MALDI-TOF',
+    initials: 'JD',
+    role: 'director',
+  },
+  {
+    key: 'roque',
+    name: 'Roque Figueroa-Espinosa',
+    title: { es: 'Integrante', en: 'Member' },
+    affil: { es: 'IBaViM, FFyB–UBA · CONICET', en: 'IBaViM, FFyB–UBA · CONICET' },
+    area: 'MALDI-TOF · KPC · CMY-2',
+    initials: 'RF',
+    role: 'member',
+  },
+  {
+    key: 'jerson',
+    name: 'Jerson Andrés Martínez',
+    title: { es: 'Tesista doctoral', en: 'PhD candidate' },
+    affil: { es: 'IBaViM, FFyB–UBA', en: 'IBaViM, FFyB–UBA' },
+    area: 'Análisis de espectros · aprendizaje automático',
+    initials: 'JM',
+    role: 'member',
+  },
+  {
+    key: 'ezequiel',
+    name: 'Ezequiel Nuske',
+    title: { es: 'Integrante', en: 'Member' },
+    affil: { es: 'IBaViM, FFyB–UBA', en: 'IBaViM, FFyB–UBA' },
+    area: 'Resistencia en animales y alimentos',
+    initials: 'EN',
+    role: 'member',
+  },
+  {
+    key: 'lautaro',
+    name: 'Lautaro Barraza',
+    title: { es: 'Integrante', en: 'Member' },
+    affil: { es: 'IBaViM, FFyB–UBA', en: 'IBaViM, FFyB–UBA' },
+    area: 'pyMALDI · MALDI-ONE',
+    initials: 'LB',
+    role: 'member',
+  },
+  {
+    key: 'lucia',
+    name: 'Lucía Rago',
+    title: { es: 'Integrante', en: 'Member' },
+    affil: { es: 'IBaViM, FFyB–UBA', en: 'IBaViM, FFyB–UBA' },
+    area: 'MALDI-TAG',
+    initials: 'LR',
+    role: 'member',
+  },
+  {
+    key: 'gutkind',
+    name: 'Gabriel Gutkind',
+    title: { es: 'Colaborador', en: 'Collaborator' },
+    affil: { es: 'IBaViM, FFyB–UBA · CONICET', en: 'IBaViM, FFyB–UBA · CONICET' },
+    area: 'Resistencia a β-lactámicos',
+    initials: 'GG',
+    role: 'collab',
+  },
+  {
+    key: 'agustina',
+    name: 'Agustina Costa',
+    title: { es: 'Colaboradora', en: 'Collaborator' },
+    affil: { es: 'IBaViM, FFyB–UBA · CONICET', en: 'IBaViM, FFyB–UBA · CONICET' },
+    area: 'MALDI-TOF · KPC · NDM-5',
+    initials: 'AC',
+    role: 'collab',
+  },
+];
+
+const MT_LINES = [
+  {
+    id: 'direct',
+    icon: 'scan-search',
+    es: {
+      t: 'Detección directa de β-lactamasas por MALDI-TOF MS',
+      d: 'Búsqueda del pico de la enzima en el espectro de rutina: KPC-2 desde hemocultivos positivos, cultivos cortos y colonias, y CMY-2 en Escherichia coli, sin pasos de hidrólisis.',
+      tags: ['KPC', 'CMY-2', 'Hemocultivos'],
+    },
+    en: {
+      t: 'Direct detection of β-lactamases by MALDI-TOF MS',
+      d: 'Finding the enzyme peak in the routine spectrum: KPC-2 from positive blood cultures, short-term cultures and colonies, and CMY-2 in Escherichia coli, with no hydrolysis step.',
+      tags: ['KPC', 'CMY-2', 'Blood cultures'],
+    },
+  },
+  {
+    id: 'epi',
+    icon: 'shield-alert',
+    es: {
+      t: 'Mecanismos y epidemiología de la resistencia',
+      d: 'Caracterización de carbapenemasas (KPC, NDM), variantes de β-lactamasas y resistencia a colistina mediada por mcr-1 en aislamientos clínicos, de animales, alimentos y ambiente.',
+      tags: ['KPC', 'NDM', 'mcr-1', 'Una Salud'],
+    },
+    en: {
+      t: 'Resistance mechanisms and epidemiology',
+      d: 'Characterization of carbapenemases (KPC, NDM), β-lactamase variants and mcr-1-mediated colistin resistance in clinical, animal, food and environmental isolates.',
+      tags: ['KPC', 'NDM', 'mcr-1', 'One Health'],
+    },
+  },
+  {
+    id: 'bioinfo',
+    icon: 'chart-line',
+    es: {
+      t: 'Análisis de espectros y aprendizaje automático',
+      d: 'Lectura y preprocesamiento de espectros Bruker y VITEK MS, y clasificadores que leen el mecanismo de carbapenemasa desde el espectro. Las herramientas que desarrollamos están en la sección Herramientas.',
+      tags: ['pyMALDI', 'MALDI-ONE', 'MALDI-ARC'],
+    },
+    en: {
+      t: 'Spectral analysis and machine learning',
+      d: 'Reading and preprocessing of Bruker and VITEK MS spectra, and classifiers that read the carbapenemase mechanism from the spectrum. The tools we develop are listed under Tools.',
+      tags: ['pyMALDI', 'MALDI-ONE', 'MALDI-ARC'],
+    },
+  },
+];
+
+// Selección verificada en PubMed (diciembre 2026). Orden: año descendente.
+const MT_PUBS = [
+  {
+    year: 2026,
+    title: 'PER-14, a β-lactamase variant with reduced sensitivity to avibactam and relebactam',
+    authors: 'Ruggiero M, García Alonso M, Drusin SI, Figueroa-Espinosa R, Briceño Muñoz IJ, Bonomo RA, Gutkind G, Di Conza J, Moreno DM, Power P.',
+    journal: 'Antimicrob Agents Chemother',
+    doi: '10.1128/aac.00378-26',
+    tags: ['β-lactamasas'],
+  },
+  {
+    year: 2026,
+    title: 'Epidemiological insights into carbapenem-resistant Enterobacterales throughout the COVID-19 pandemic in Buenos Aires, Argentina',
+    authors: 'González-Espinosa F, Magariños F, Ciminello S, Figueroa-Espinosa R, Haim MS, Poklepovich T, Potente N, Ormazabal C, Gutkind G, Cejas D, Radice M.',
+    journal: 'Antibiotics (Basel)',
+    doi: '10.3390/antibiotics15030273',
+    tags: ['Carbapenemasas', 'Epidemiología'],
+  },
+  {
+    year: 2025,
+    title: 'Outbreak of NDM-5-producing Proteus mirabilis during the COVID-19 pandemic in an Argentine hospital',
+    authors: 'Ghiglione B, Rodriguez AP, Haim MS, Friedman LE, Lincopan N, Ochiuzzi ME, Di Conza JA.',
+    journal: 'Antibiotics (Basel)',
+    doi: '10.3390/antibiotics14060557',
+    tags: ['Carbapenemasas', 'Epidemiología'],
+  },
+  {
+    year: 2025,
+    title: 'Analysis of Escherichia coli isolated from minced meat: implications for public health in Tierra del Fuego, Argentina',
+    authors: 'Crespi E, Ghiglione B, Blanco Crivelli X, Cundon C, Figueroa Espinosa R, Penzotti P, Nuske E, Broglio A, Ambros L, Rumi MV, Albarellos G, Di Conza J, Bentancor A.',
+    journal: 'Rev Argent Microbiol',
+    doi: '10.1016/j.ram.2025.05.001',
+    tags: ['Epidemiología'],
+  },
+  {
+    year: 2025,
+    title: 'Colistin-resistant Escherichia coli mediated by the mcr-1 gene from pigs in northeastern Argentina',
+    authors: 'Pellegrini JL, González MLÁ, Lösch LS, Merino LA, Di Conza JA.',
+    journal: 'Rev Argent Microbiol',
+    doi: '10.1016/j.ram.2024.12.013',
+    tags: ['Colistina'],
+  },
+  {
+    year: 2023,
+    title: 'MALDI-TOF MS-based KPC direct detection from patients’ positive blood culture bottles, short-term cultures, and colonies at the hospital',
+    authors: 'Costa A, Figueroa-Espinosa R, Martínez JA, Fernández-Canigia L, Maldonado MI, Bergese SA, Schneider AE, Vay C, Rodriguez CH, Nastro M, Gutkind GO, Di Conza JA.',
+    journal: 'Pathogens',
+    doi: '10.3390/pathogens12070865',
+    tags: ['MALDI-TOF', 'Carbapenemasas'],
+  },
+  {
+    year: 2022,
+    title: 'Emergence of urease-negative Klebsiella pneumoniae ST340 carrying an IncP6 plasmid-mediated blaKPC-2 gene',
+    authors: 'Di Conza J, Badaracco ME, Calza Y, Fontana H, Lincopan N, Peña L, Gutkind G.',
+    journal: 'Microb Drug Resist',
+    doi: '10.1089/mdr.2021.0466',
+    tags: ['Carbapenemasas'],
+  },
+  {
+    year: 2022,
+    title: 'Outbreak of Klebsiella pneumoniae ST11 resistant to ceftazidime-avibactam producing KPC-31 and the novel variant KPC-115 during COVID-19 pandemic in Argentina',
+    authors: 'Nicola F, Cejas D, González-Espinosa F, Relloso S, Herrera F, Bonvehí P, Smayevsky J, Figueroa-Espinosa R, Gutkind G, Radice M.',
+    journal: 'Microbiol Spectr',
+    doi: '10.1128/spectrum.03733-22',
+    tags: ['Carbapenemasas', 'Epidemiología'],
+  },
+  {
+    year: 2021,
+    title: 'Co-occurrence of NDM-5 and RmtB in a clinical isolate of Escherichia coli belonging to CC354 in Latin America',
+    authors: 'Costa A, Figueroa-Espinosa R, Gaudenzi F, Lincopan N, Fuga B, Ghiglione B, Gutkind G, Di Conza J.',
+    journal: 'Front Cell Infect Microbiol',
+    doi: '10.3389/fcimb.2021.654852',
+    tags: ['Carbapenemasas'],
+  },
+  {
+    year: 2021,
+    title: 'Characterization of emerging pathogens carrying blaKPC-2 gene in IncP-6 plasmids isolated from urban sewage in Argentina',
+    authors: 'Ghiglione B, Haim MS, Penzotti P, Brunetti F, D Amico González G, Di Conza J, Figueroa-Espinosa R, Nuñez L, Razzolini MTP, Fuga B, Esposito F, Vander Horden M, Lincopan N, Gutkind G, Power P, Dropa M.',
+    journal: 'Front Cell Infect Microbiol',
+    doi: '10.3389/fcimb.2021.722536',
+    tags: ['Carbapenemasas', 'Epidemiología'],
+  },
+  {
+    year: 2021,
+    title: 'Antimicrobial resistance in bacterial isolates from companion animals in Buenos Aires, Argentina: 2011–2017 retrospective study',
+    authors: 'Rumi MV, Nuske E, Mas J, Argüello A, Gutkind G, Di Conza J.',
+    journal: 'Zoonoses Public Health',
+    doi: '10.1111/zph.12842',
+    tags: ['Epidemiología'],
+  },
+  {
+    year: 2020,
+    title: 'Expansion and improvement of MALDI-TOF MS databases for accurate identification of Achromobacter species',
+    authors: 'Papalia M, Figueroa-Espinosa R, Steffanowski C, Barberis C, Almuzara M, Barrios R, Vay C, Gutkind G, Di Conza J, Radice M.',
+    journal: 'J Microbiol Methods',
+    doi: '10.1016/j.mimet.2020.105889',
+    tags: ['MALDI-TOF'],
+  },
+  {
+    year: 2020,
+    title: 'Phenotypic detection of plasmid-mediated colistin resistance in Enterobacteriaceae',
+    authors: 'Gonzales Escalante E, Yauri Condor K, Di Conza JA, Gutkind GO.',
+    journal: 'J Clin Microbiol',
+    doi: '10.1128/JCM.01555-19',
+    tags: ['Colistina'],
+  },
+  {
+    year: 2019,
+    title: 'MALDI-TOF MS based procedure to detect KPC-2 directly from positive blood culture bottles and colonies',
+    authors: 'Figueroa-Espinosa R, Costa A, Cejas D, Barrios R, Vay C, Radice M, Gutkind G, Di Conza J.',
+    journal: 'J Microbiol Methods',
+    doi: '10.1016/j.mimet.2019.02.020',
+    tags: ['MALDI-TOF', 'Carbapenemasas'],
+  },
+  {
+    year: 2018,
+    title: 'Fast and easy detection of CMY-2 in Escherichia coli by direct MALDI-TOF mass spectrometry',
+    authors: 'Espinosa RF, Rumi V, Marchisio M, Cejas D, Radice M, Vay C, Barrios R, Gutkind G, Di Conza J.',
+    journal: 'J Microbiol Methods',
+    doi: '10.1016/j.mimet.2018.04.001',
+    tags: ['MALDI-TOF', 'β-lactamasas'],
+  },
+  {
+    year: 2018,
+    title: 'Simultaneous carriage of mcr-1 and other antimicrobial resistance determinants in Escherichia coli from poultry',
+    authors: 'Dominguez JE, Redondo LM, Figueroa Espinosa RA, Cejas D, Gutkind GO, Chacana PA, Di Conza JA, Fernández Miyakawa ME.',
+    journal: 'Front Microbiol',
+    doi: '10.3389/fmicb.2018.01679',
+    tags: ['Colistina'],
+  },
+  {
+    year: 2017,
+    title: 'Plasmid-mediated colistin resistance in Escherichia coli recovered from healthy poultry',
+    authors: 'Dominguez JE, Figueroa Espinosa RA, Redondo LM, Cejas D, Gutkind GO, Chacana PA, Di Conza JA, Fernández-Miyakawa ME.',
+    journal: 'Rev Argent Microbiol',
+    doi: '10.1016/j.ram.2017.02.001',
+    tags: ['Colistina'],
+  },
+];
+
+// Herramientas de software (registros de Zenodo; DOI de todas las versiones)
+const MT_TOOLS = [
+  {
+    key: 'maldi-one',
+    name: 'MALDI-ONE',
+    icon: 'monitor',
+    version: 'v1.0-beta · 2026',
+    es: { kind: 'Aplicación de escritorio (macOS y Windows)', d: 'Visualización y preprocesamiento de espectros MALDI-TOF de distintas plataformas y formatos: carga, preprocesamiento, picos, control de calidad y biomarcadores.', access: 'Acceso por solicitud en Zenodo' },
+    en: { kind: 'Desktop application (macOS and Windows)', d: 'Visualization and preprocessing of MALDI-TOF spectra from different platforms and formats: loading, preprocessing, peaks, quality control and biomarkers.', access: 'Access on request via Zenodo' },
+    authors: 'Martínez JA, Figueroa-Espinosa R, Barraza L, Di Conza JA.',
+    doi: '10.5281/zenodo.24650852',
+  },
+  {
+    key: 'maldi-one-web',
+    name: 'MALDI-ONE web',
+    icon: 'globe',
+    version: 'v1.0-beta · 2026',
+    es: { kind: 'Versión para el navegador', d: 'Las funciones principales de MALDI-ONE en el navegador, sin instalación: el procesamiento corre en la computadora del usuario.', access: 'Acceso por solicitud en Zenodo' },
+    en: { kind: 'Browser version', d: 'The core features of MALDI-ONE in the browser, with no installation: processing runs on the user’s computer.', access: 'Access on request via Zenodo' },
+    authors: 'Martínez JA, Figueroa-Espinosa R, Barraza L, Di Conza JA.',
+    doi: '10.5281/zenodo.24651427',
+  },
+  {
+    key: 'maldi-tag',
+    name: 'MALDI-TAG',
+    icon: 'tag',
+    version: 'v1.0.0 · 2026',
+    es: { kind: 'Página web · licencia MIT', d: 'Nombra y ordena los espectros VITEK MS (.mzML) según la placa, listos para el análisis.', access: 'Abierta' },
+    en: { kind: 'Web page · MIT license', d: 'Names and sorts VITEK MS spectra (.mzML) by target plate, ready for analysis.', access: 'Open' },
+    authors: 'Martínez JA, Figueroa-Espinosa R, Nuske E, Barraza L, Rago L, Di Conza JA.',
+    doi: '10.5281/zenodo.23770115',
+    links: [
+      { label: { es: 'Abrir', en: 'Open' }, href: 'https://jamezloz.github.io/MALDI-TAG/' },
+      { label: { es: 'Código', en: 'Code' }, href: 'https://github.com/jamezloz/MALDI-TAG' },
+    ],
+  },
+  {
+    key: 'pymaldi',
+    name: 'pyMALDI',
+    icon: 'code',
+    version: 'v0.2.0 · 2026',
+    es: { kind: 'Biblioteca de Python · licencia MIT', d: 'Lectura y preprocesamiento de espectros MALDI-TOF en Python (fid de Bruker, mzML, VITEK MS), con paridad numérica verificada frente a MALDIquant.', access: 'Abierta' },
+    en: { kind: 'Python library · MIT license', d: 'Reading and preprocessing of MALDI-TOF spectra in Python (Bruker fid, mzML, VITEK MS), with numerical parity verified against MALDIquant.', access: 'Open' },
+    authors: 'Martínez JA, Figueroa-Espinosa R, Barraza L, Di Conza JA.',
+    doi: '10.5281/zenodo.23349846',
+    links: [
+      { label: { es: 'Código', en: 'Code' }, href: 'https://github.com/jamezloz/pyMALDI' },
+    ],
+  },
+  {
+    key: 'maldi-arc',
+    name: 'MALDI-ARC',
+    icon: 'cpu',
+    version: 'v2 · 2026',
+    es: { kind: 'Clasificador (herramienta de investigación)', d: 'Lee el mecanismo de carbapenemasa (KPC o NDM) de Klebsiella pneumoniae desde el espectro MALDI-TOF de rutina (Bruker y VITEK MS). No es un dispositivo médico.', access: 'DOI en trámite' },
+    en: { kind: 'Classifier (research tool)', d: 'Reads the carbapenemase mechanism (KPC or NDM) of Klebsiella pneumoniae from the routine MALDI-TOF spectrum (Bruker and VITEK MS). Not a medical device.', access: 'DOI pending' },
+    authors: 'Martínez JA, Figueroa-Espinosa R, Barraza L, Di Conza JA.',
+    doi: null,
+  },
+];
+
+// Congresos y RENAEM: verificados con los certificados de cada evento (carpeta Doctorado/Seminarios y Congresos
+// y Certificados seminarios dados). Orden: fecha descendente.
+const MT_RENAEM = {
+  es: 'La Red Nacional de Espectrometría de Masas aplicada a la Microbiología Clínica (RENAEM) es una red de laboratorios de microbiología clínica que trabajan con MALDI-TOF MS, activa desde 2015. La coordinan el Instituto Nacional de Enfermedades Infecciosas (INEI–ANLIS «Dr. Carlos G. Malbrán») y el Hospital de Clínicas José de San Martín (FFyB–UBA). EMIRA presentó sus resultados en los encuentros de la red.',
+  en: 'The National Network of Mass Spectrometry applied to Clinical Microbiology (RENAEM) is a network of clinical microbiology laboratories working with MALDI-TOF MS, active since 2015. It is coordinated by the National Institute of Infectious Diseases (INEI–ANLIS «Dr. Carlos G. Malbrán») and the Hospital de Clínicas José de San Martín (FFyB–UBA). EMIRA has presented its results at the network’s meetings.',
+};
+
+const MT_EVENTS = [
+  {
+    key: 'sadebac2026',
+    name: 'IX Congreso SADEBAC 2026',
+    full: { es: 'IX Congreso de la Sociedad Argentina de Bacteriología, Micología y Parasitología Clínicas (Asociación Argentina de Microbiología)', en: '9th Congress of the Argentine Society of Clinical Bacteriology, Mycology and Parasitology (Argentine Association of Microbiology)' },
+    date: { es: '4–6 de noviembre de 2026', en: '4–6 November 2026' },
+    place: 'Buenos Aires',
+    items: [
+      {
+        type: { es: 'Comunicación oral', en: 'Oral presentation' },
+        title: 'Evaluación multicéntrica de una herramienta web basada en EM MALDI-TOF para la detección rápida de mcr-1 asociado a plásmidos IncI2',
+        authors: 'Figueroa-Espinosa R, Nuske E, Martínez-Lozano J, Barraza L, Gonzáles Escalante E, Massa R, Relloso S, Schijman M, Vay C, Gutkind G, Di Conza J.',
+        award: { es: 'Premio a la mejor presentación oral (ASM)', en: 'Best Oral Presentation Award (ASM)' },
+      },
+      {
+        type: { es: 'Póster', en: 'Poster' },
+        title: 'Evaluación entre centros de un modelo basado en MALDI-TOF MS para la detección de resistencia a carbapenémicos en Klebsiella pneumoniae',
+        authors: 'Martínez JA, Figueroa-Espinosa R, Barraza L, Rocca F, Marcano E, Ciminello S, Gutkind G, Di Conza J.',
+      },
+      {
+        type: { es: 'Póster', en: 'Poster' },
+        title: 'Clasificación presuntiva de carbapenemasas en Klebsiella pneumoniae mediante análisis del espectro completo por MALDI-TOF MS',
+        authors: 'Martínez JA, Figueroa-Espinosa R, Barraza L, Martínez I, Schijman M, González Espinosa F, Gutkind G, Di Conza J.',
+      },
+      {
+        type: { es: 'Póster', en: 'Poster' },
+        title: 'Búsqueda de señales discriminantes por MALDI-TOF MS para diferenciar metalo-β-lactamasas VIM, NDM e IMP en Pseudomonas aeruginosa',
+        authors: 'Martinelli A, Figueroa-Espinosa R, Martínez A, Alvarez C, Eiguren A, Serruto G, Gutkind G, Relloso S, Di Conza J.',
+      },
+    ],
+  },
+  {
+    key: 'renaem2025',
+    renaem: true,
+    name: 'XI Encuentro de la RENAEM',
+    full: { es: 'XI Encuentro de la Red Nacional de Espectrometría de Masas', en: '11th Meeting of the National Mass Spectrometry Network' },
+    date: { es: '3–4 de noviembre de 2025', en: '3–4 November 2025' },
+    place: 'Ciudad Autónoma de Buenos Aires',
+    items: [
+      {
+        type: { es: 'Disertación', en: 'Invited talk' },
+        title: 'De la placa al algoritmo: detección de resistencia por carbapenemasas en Klebsiella pneumoniae',
+        authors: 'Martínez Lozano JA.',
+      },
+    ],
+  },
+  {
+    key: 'renaem2024',
+    renaem: true,
+    name: 'X Taller RENAEM',
+    full: { es: 'X Taller RENAEM y V Taller Internacional de Espectrometría de Masas Aplicada a la Microbiología Clínica', en: '10th RENAEM Workshop and 5th International Workshop on Mass Spectrometry Applied to Clinical Microbiology' },
+    date: { es: '13–15 de noviembre de 2024', en: '13–15 November 2024' },
+    place: 'ANLIS «Dr. Carlos G. Malbrán», Ciudad Autónoma de Buenos Aires',
+    items: [
+      {
+        type: { es: 'Disertación', en: 'Invited talk' },
+        title: null,
+        authors: 'Martínez A.',
+      },
+    ],
+  },
+  {
+    key: 'cam2024',
+    name: 'Congreso Argentino de Microbiología 2024',
+    full: { es: 'Congreso Argentino de Microbiología (CAM 2024)', en: 'Argentine Congress of Microbiology (CAM 2024)' },
+    date: { es: '21–23 de agosto de 2024', en: '21–23 August 2024' },
+    place: 'Buenos Aires',
+    items: [
+      {
+        type: { es: 'Trabajo presentado', en: 'Presented abstract' },
+        title: 'Predicción directa de Klebsiella pneumoniae productora de NDM y KPC mediante protocolos de espectrometría de masas MALDI-TOF de rutina',
+        authors: 'Martínez A, Figueroa-Espinosa R, Costa A, González-Espinosa F, Cejas D, Marcano E, Rodríguez CH, Vay C, Gutkind G, Di Conza J.',
+      },
+    ],
+  },
+];
+
+// Reconocimientos, del más reciente al más antiguo. Fuente de cada uno en «source».
+const MT_AWARDS = [
+  {
+    date: { es: 'Noviembre de 2026', en: 'November 2026' },
+    es: { t: 'Premio a la mejor presentación oral', by: 'Sociedad Americana de Microbiología (ASM) · IX Congreso SADEBAC 2026' },
+    en: { t: 'Best Oral Presentation Award', by: 'American Society for Microbiology (ASM) · 9th SADEBAC Congress 2026' },
+    work: 'Evaluación multicéntrica de una herramienta web basada en EM MALDI-TOF para la detección rápida de mcr-1 asociado a plásmidos IncI2',
+    people: 'Figueroa-Espinosa R, Nuske E, Martínez-Lozano J, Barraza L, Gonzáles Escalante E, Massa R, Relloso S, Schijman M, Vay C, Gutkind G, Di Conza J.',
+    source: null, // certificado del congreso
+  },
+  {
+    date: { es: 'Abril de 2026', en: 'April 2026' },
+    es: { t: 'Premio «Iniciación en la Investigación Científica» 2025 · Categoría A (Estudiantes)', by: 'Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires' },
+    en: { t: '«Introduction to Scientific Research» Award 2025 · Category A (Students)', by: 'School of Pharmacy and Biochemistry, University of Buenos Aires' },
+    work: 'Evaluación de biomarcadores predictivos de Klebsiella pneumoniae productora de carbapenemasas mediante EM MALDI-TOF VITEK MS PRIME',
+    people: 'Lautaro Antonio Barraza',
+    source: { label: 'RESCD-2026-170-E-UBA-DCT_FFYB', href: 'https://www.ffyb.uba.ar/wp-content/uploads/2026/04/RESCD-2026-0170-E-UBA-DCT_FFYB.pdf' },
+  },
+];
+
+const MT_NEWS = [
+  {
+    date: '2026-11-29',
+    es: { t: 'MALDI-ONE y MALDI-ONE web, en Zenodo', d: 'Se publicó la versión 1.0-beta de ambas herramientas, con DOI 10.5281/zenodo.24650852 (escritorio) y 10.5281/zenodo.24651427 (navegador).' },
+    en: { t: 'MALDI-ONE and MALDI-ONE web on Zenodo', d: 'Version 1.0-beta of both tools was released, with DOIs 10.5281/zenodo.24650852 (desktop) and 10.5281/zenodo.24651427 (browser).' },
+    tag: 'Software',
+  },
+  {
+    date: '2026-11-06',
+    es: { t: 'Premio en SADEBAC 2026', d: 'La comunicación oral sobre la detección de mcr-1 asociado a plásmidos IncI2 con una herramienta web basada en MALDI-TOF recibió el premio a la mejor presentación oral de la ASM. El grupo presentó además tres pósteres.' },
+    en: { t: 'Award at SADEBAC 2026', d: 'The oral presentation on detecting IncI2 plasmid-borne mcr-1 with a MALDI-TOF-based web tool received the ASM Best Oral Presentation Award. The group also presented three posters.' },
+    tag: 'Congreso',
+  },
+  {
+    date: '2026-10-29',
+    es: { t: 'MALDI-TAG v1.0.0', d: 'Publicamos MALDI-TAG, la página para nombrar y ordenar espectros VITEK MS (licencia MIT, DOI 10.5281/zenodo.23770115).' },
+    en: { t: 'MALDI-TAG v1.0.0', d: 'We released MALDI-TAG, a web page to name and sort VITEK MS spectra (MIT license, DOI 10.5281/zenodo.23770115).' },
+    tag: 'Software',
+  },
+  {
+    date: '2026-10-13',
+    es: { t: 'pyMALDI v0.2.0', d: 'Primera versión pública de pyMALDI, biblioteca de Python para leer y preprocesar espectros MALDI-TOF (licencia MIT, DOI 10.5281/zenodo.23349846).' },
+    en: { t: 'pyMALDI v0.2.0', d: 'First public release of pyMALDI, a Python library to read and preprocess MALDI-TOF spectra (MIT license, DOI 10.5281/zenodo.23349846).' },
+    tag: 'Software',
+  },
+  {
+    date: '2026-09-02',
+    es: { t: 'Artículo en Antimicrobial Agents and Chemotherapy', d: 'PER-14, una variante de β-lactamasa con menor sensibilidad a avibactam y relebactam.' },
+    en: { t: 'Paper in Antimicrobial Agents and Chemotherapy', d: 'PER-14, a β-lactamase variant with reduced sensitivity to avibactam and relebactam.' },
+    tag: 'Publicación',
+  },
+  {
+    date: '2026-04-02',
+    es: { t: 'Premio «Iniciación en la Investigación Científica» 2025', d: 'La FFyB-UBA premió en la Categoría A (Estudiantes) el trabajo de Lautaro Barraza «Evaluación de biomarcadores predictivos de Klebsiella pneumoniae productora de carbapenemasas mediante EM MALDI-TOF VITEK MS PRIME».' },
+    en: { t: '«Introduction to Scientific Research» Award 2025', d: 'FFyB-UBA awarded, in Category A (Students), Lautaro Barraza’s work on predictive biomarkers of carbapenemase-producing Klebsiella pneumoniae by MALDI-TOF VITEK MS PRIME.' },
+    tag: 'Premio',
+  },
+  {
+    date: '2026-03-06',
+    es: { t: 'Artículo en Antibiotics', d: 'Epidemiología de Enterobacterales resistentes a carbapenemes durante la pandemia de COVID-19 en Buenos Aires.' },
+    en: { t: 'Paper in Antibiotics', d: 'Epidemiology of carbapenem-resistant Enterobacterales during the COVID-19 pandemic in Buenos Aires.' },
+    tag: 'Publicación',
+  },
+];
+
+const MT_THESES = [
+  {
+    year: { es: 'En curso', en: 'Ongoing' },
+    es: 'MALDI-TOF y Machine Learning para la detección rápida de resistencia antimicrobiana en K. pneumoniae y otras enterobacterias de relevancia clínica',
+    en: 'MALDI-TOF and machine learning for rapid detection of antimicrobial resistance in K. pneumoniae and other clinically relevant Enterobacterales',
+    student: 'J. A. Martínez',
+    level: { es: 'Doctorado · UBA', en: 'PhD · UBA' },
+  },
+];
+
+Object.assign(window, { MT_CONTACT, MT_PEOPLE, MT_LINES, MT_PUBS, MT_TOOLS, MT_RENAEM, MT_EVENTS, MT_AWARDS, MT_NEWS, MT_THESES });
