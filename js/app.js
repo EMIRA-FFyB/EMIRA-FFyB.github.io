@@ -145,7 +145,7 @@
   // ---------- Inicio: secciones que se animan al aparecer (sin frenar el scroll) ----------
   var MARK_COLORS = ['c1', 'c2', 'c3']; // colores de los picos de interés (definidos en el CSS por tema)
   function toolLogo(key) {
-    var k = key === 'maldi-one-web' ? 'maldi-one' : key;
+    var k = key;
     return '<img class="logo-claro" src="assets/herramientas/' + k + '/logo.svg" alt="">' +
       '<img class="logo-oscuro" src="assets/herramientas/' + k + '/logo-oscuro.svg" alt="">';
   }
