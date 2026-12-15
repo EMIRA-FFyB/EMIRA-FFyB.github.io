@@ -47,7 +47,7 @@ const MT_PEOPLE = [
   {
     key: 'lautaro',
     name: 'Lautaro Barraza',
-    title: { es: 'Integrante', en: 'Member' },
+    title: { es: 'Estudiante de grado', en: 'Undergraduate student' },
     affil: { es: 'IBaViM, FFyB–UBA', en: 'IBaViM, FFyB–UBA' },
     focus: { es: 'Investigación premiada (Iniciación en la Investigación Científica 2025): «Evaluación de biomarcadores predictivos de Klebsiella pneumoniae productora de carbapenemasas mediante EM MALDI-TOF VITEK MS PRIME»', en: 'Award-winning research (Iniciación en la Investigación Científica 2025): “Evaluation of predictive biomarkers of carbapenemase-producing Klebsiella pneumoniae by VITEK MS PRIME MALDI-TOF MS”' },
     initials: 'LB',
@@ -55,7 +55,7 @@ const MT_PEOPLE = [
   },
   {
     key: 'lucia',
-    name: 'Lucía Rago',
+    name: { es: 'Lucía Rago, Bioq.', en: 'Lucía Rago, BSc' },
     title: { es: 'Integrante', en: 'Member' },
     affil: { es: 'IBaViM, FFyB–UBA', en: 'IBaViM, FFyB–UBA' },
     focus: { es: 'Bacterias grampositivas por MALDI-TOF y epidemiología genómica de Staphylococcus aureus (SARM CC30, SAMS CC398)', en: 'Gram-positive bacteria by MALDI-TOF and genomic epidemiology of Staphylococcus aureus (MRSA CC30, MSSA CC398)' },

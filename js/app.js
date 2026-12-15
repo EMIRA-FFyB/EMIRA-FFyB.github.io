@@ -633,7 +633,7 @@
 
   function personCard(p, lead) {
     return '<div class="person' + (lead ? ' lead' : '') + '"><div class="av" aria-hidden="true">' + esc(p.initials) + '</div><div>' +
-      '<b>' + esc(p.name) + '</b><div class="role">' + esc(p.title[lang]) + '</div><div class="af">' + esc(p.affil[lang]) + '</div>' +
+      '<b>' + esc(typeof p.name === 'string' ? p.name : p.name[lang]) + '</b><div class="role">' + esc(p.title[lang]) + '</div><div class="af">' + esc(p.affil[lang]) + '</div>' +
       (lead && p.bio ? '<p>' + esc(p.bio[lang]) + '</p>' : '') +
       (p.focus ? '<div class="area">' + esc(p.focus[lang]) + '</div>' : '') + '</div></div>';
   }
