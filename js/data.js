@@ -305,7 +305,7 @@ const MT_TOOLS = [
     authors: 'Martínez JA, Figueroa-Espinosa R, Nuske E, Barraza L, Rago L, Di Conza JA.',
     doi: '10.5281/zenodo.23770115',
     links: [
-      { label: { es: 'Abrir', en: 'Open' }, href: 'https://jamezloz.github.io/MALDI-TAG/' },
+      { label: { es: 'Abrir', en: 'Open' }, href: 'https://emira.ffyb.uba.ar/MALDI-TAG/' },
     ],
   },
   {
