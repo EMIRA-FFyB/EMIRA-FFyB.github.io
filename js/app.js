@@ -411,8 +411,8 @@
     return '<div class="hero"><div class="wrap grid"><div>' +
       '<div class="tag"><b>IBaViM · FFyB · UBA</b></div>' +
       '<h1>' + t('MALDI-TOF para detectar, entender y vigilar <span>la resistencia.</span>', 'MALDI-TOF to detect, understand and track <span>resistance.</span>') + '</h1>' +
-      '<p class="lede">' + t('Detectamos mecanismos de resistencia antimicrobiana a partir de espectros MALDI-TOF de bajo y alto peso, desarrollamos herramientas abiertas para leerlo y analizarlo, y asesoramos a laboratorios clínicos y grupos de investigación en el procesamiento y el análisis de sus espectros.',
-        'We detect antimicrobial-resistance mechanisms from low- and high-mass MALDI-TOF spectra, develop open tools to read and analyse it, and advise clinical laboratories and research groups on processing and analysing their spectra.') + '</p>' +
+      '<p class="lede">' + t('Detectamos mecanismos de resistencia antimicrobiana a partir de espectros MALDI-TOF, desarrollamos herramientas abiertas para leerlo y analizarlo, y asesoramos a laboratorios clínicos y grupos de investigación en el procesamiento y el análisis de sus espectros.',
+        'We detect antimicrobial-resistance mechanisms from MALDI-TOF spectra, develop open tools to read and analyse it, and advise clinical laboratories and research groups on processing and analysing their spectra.') + '</p>' +
       (SOLO_INICIO
         ? '<div class="btns"><button type="button" class="btn p" data-scroll="sec-investigacion">' + t('Ver investigación', 'See research') + '</button><button type="button" class="btn s" data-scroll="sec-herramientas">' + t('Herramientas', 'Tools') + '</button><a class="btn s" href="#contact">' + t('Contacto', 'Contact') + '</a></div>'
         : '<div class="btns"><a class="btn p" href="#research">' + t('Ver investigación', 'See research') + '</a><a class="btn s" href="#tools">' + t('Herramientas', 'Tools') + '</a><a class="btn s" href="#contact">' + t('Contacto', 'Contact') + '</a></div>') +
