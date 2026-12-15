@@ -280,21 +280,25 @@ const MT_TOOLS = [
     name: 'MALDI-ONE',
     icon: 'monitor',
     version: 'v1.0-beta · 2026',
-    es: { kind: 'Aplicación de escritorio (macOS y Windows)', d: 'Programa para abrir, revisar y preprocesar en un mismo lugar espectros MALDI-TOF de distintos equipos, sin programar.', access: 'Acceso por solicitud en Zenodo',
+    es: { kind: 'Aplicación de escritorio (macOS y Windows)', d: 'Programa para abrir, revisar, preprocesar y analizar en un mismo lugar espectros MALDI-TOF de distintos equipos, sin programar.', access: 'Acceso por solicitud en Zenodo',
       does: [
         'Abrir carpetas fid de Bruker, mzML, mzXML, XML de Bruker y listas de señales TXT o CSV.',
-        'Preprocesar con el flujo de MALDIquant: suavizado, corrección de línea de base, normalización, detección y alineamiento de señales.',
+        'Preprocesamiento: suavizado, corrección de línea de base, normalización, detección y alineamiento de señales.',
         'Calibrar la masa con un estándar (BTS, Protein Standard I y II) o de forma relativa o interna.',
         'Comparar espectros en vista múltiple o 3D, etiquetar señales y exportar figuras en PNG o JPEG.',
-        'Revisar la calidad de cada espectro, ver señales biomarcadoras, etiquetar muestras y exportar a MicrobeNet.'
+        'Revisar la calidad de cada espectro, ver señales biomarcadoras, etiquetar muestras y exportar a MicrobeNet.',
+        'Análisis avanzado multivariado: ordenación (PCA, PCoA, NMDS, PLS-DA, t-SNE, UMAP), distancias entre espectros (Bray-Curtis, Jaccard, coseno), mapas de calor, dendrogramas, PERMANOVA y ANOSIM.',
+        'Machine learning: entrenar y validar modelos (Random Forest, LASSO, XGBoost, SVM) con validación cruzada y curvas ROC, ver qué señales pesan en cada modelo (SHAP), detectar espectros atípicos y buscar biomarcadores entre grupos.'
       ] },
-    en: { kind: 'Desktop application (macOS and Windows)', d: 'Software to open, inspect and preprocess MALDI-TOF spectra from different instruments in one place, with no coding.', access: 'Access on request via Zenodo',
+    en: { kind: 'Desktop application (macOS and Windows)', d: 'Software to open, inspect, preprocess and analyse MALDI-TOF spectra from different instruments in one place, with no coding.', access: 'Access on request via Zenodo',
       does: [
         'Open Bruker fid folders, mzML, mzXML, Bruker XML and TXT or CSV signal lists.',
-        'Preprocess with the MALDIquant workflow: smoothing, baseline correction, normalization, signal detection and alignment.',
+        'Preprocessing: smoothing, baseline correction, normalization, signal detection and alignment.',
         'Calibrate mass with a standard (BTS, Protein Standard I and II), or with relative or internal calibration.',
         'Compare spectra in multi-panel or 3D view, label signals and export figures as PNG or JPEG.',
-        'Check the quality of each spectrum, view biomarker signals, label samples and export to MicrobeNet.'
+        'Check the quality of each spectrum, view biomarker signals, label samples and export to MicrobeNet.',
+        'Advanced multivariate analysis: ordination (PCA, PCoA, NMDS, PLS-DA, t-SNE, UMAP), distances between spectra (Bray-Curtis, Jaccard, cosine), heatmaps, dendrograms, PERMANOVA and ANOSIM.',
+        'Machine learning: train and validate models (Random Forest, LASSO, XGBoost, SVM) with cross-validation and ROC curves, see which signals drive each model (SHAP), flag atypical spectra and find biomarkers between groups.'
       ] },
     authors: 'Martínez JA, Figueroa-Espinosa R, Barraza L, Di Conza JA.',
     doi: '10.5281/zenodo.24650852',
@@ -326,14 +330,14 @@ const MT_TOOLS = [
     name: 'MALDI-TAG',
     icon: 'tag',
     version: 'v1.0.0 · 2026',
-    es: { kind: 'Página web · licencia MIT', d: 'El VITEK MS PRIME descarga cada espectro con un código, sin el nombre del pocillo. MALDI-TAG le devuelve a cada archivo el nombre que le pusiste en la placa. Todo ocurre en el navegador: los archivos no salen de la computadora.', access: 'Abierta',
+    es: { kind: 'Página web · licencia MIT', d: 'El VITEK MS PRIME descarga cada espectro con un código, sin el nombre asignado a cada muestra. MALDI-TAG le devuelve a cada archivo el nombre que le pusiste en la placa. Todo ocurre en el navegador: los archivos no salen de la computadora.', access: 'Abierta',
       does: [
         'Escribir el nombre de cada pocillo en una grilla con la forma de la placa; se pueden cargar varias placas.',
         'Subir los .mzML tal como los descarga el equipo, o la carpeta completa.',
         'Ver en colores qué pocillos tienen sus tres archivos, a cuáles les falta alguno y cuáles no tienen calidad GOOD.',
         'Descargar un ZIP con las carpetas IVD, RUO y RAW, con cada archivo nombrado como su pocillo; el espectro no se modifica.'
       ] },
-    en: { kind: 'Web page · MIT license', d: 'The VITEK MS PRIME downloads each spectrum under a code, without the well name. MALDI-TAG gives each file back the name you wrote on the plate. Everything runs in the browser: files never leave the computer.', access: 'Open',
+    en: { kind: 'Web page · MIT license', d: 'The VITEK MS PRIME downloads each spectrum under a code, without the name assigned to each sample. MALDI-TAG gives each file back the name you wrote on the plate. Everything runs in the browser: files never leave the computer.', access: 'Open',
       does: [
         'Type each well’s name in a grid shaped like the target plate; several plates can be added.',
         'Upload the .mzML files exactly as the instrument downloads them, or the whole folder.',
