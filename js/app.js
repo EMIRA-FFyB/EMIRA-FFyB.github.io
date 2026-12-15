@@ -30,9 +30,9 @@
     ['contact', 'Contacto', 'Contact'],
   ];
   // Mientras las demás secciones se revisan, solo se publican las de ABIERTAS: el menú muestra el resto en gris con «Próximamente».
-  // Para habilitar todas, poner SOLO_INICIO = false.
-  var SOLO_INICIO = true;
-  var ABIERTAS = ['home', 'contact'];
+  // En el servidor local (localhost) se ven todas, para revisarlas. Para publicarlas todas, poner SOLO_INICIO = false.
+  var SOLO_INICIO = !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var ABIERTAS = ['home', 'about', 'people', 'contact'];
   function abierta(id) { return !SOLO_INICIO || ABIERTAS.indexOf(id) >= 0; }
   function moreLink(id, text) { return abierta(id) ? '<a class="more" href="#' + id + '">' + text + ' →</a>' : ''; }
   function current() {
@@ -444,7 +444,7 @@
       '<div><div class="k">' + t('el equipo', 'the team') + '</div><h2 class="t" style="margin-bottom:14px">' + t('Un grupo multidisciplinario', 'A multidisciplinary group') + '</h2>' +
       '<p class="body">' + t('Microbiólogos, bioquímicos y tesistas que trabajan sobre un mismo objeto: el espectro de masas como fuente de información sobre la resistencia.',
         'Microbiologists, biochemists and PhD students working on a single object: the mass spectrum as a source of information on resistance.') + '</p>' +
-      '<div class="btns" style="margin-top:20px"><a class="btn s" href="#people">' + t('Conocé al equipo', 'Meet the team') + ' →</a></div></div></div></section>';
+      (abierta('people') ? '<div class="btns" style="margin-top:20px"><a class="btn s" href="#people">' + t('Conocé al equipo', 'Meet the team') + ' →</a></div>' : '') + '</div></div></section>';
   };
 
   render.research = function () {
@@ -539,7 +539,7 @@
     return '<div class="person' + (lead ? ' lead' : '') + '"><div class="av" aria-hidden="true">' + esc(p.initials) + '</div><div>' +
       '<b>' + esc(p.name) + '</b><div class="role">' + esc(p.title[lang]) + '</div><div class="af">' + esc(p.affil[lang]) + '</div>' +
       (lead && p.bio ? '<p>' + esc(p.bio[lang]) + '</p>' : '') +
-      (p.area ? '<div class="area">' + esc(p.area) + '</div>' : '') + '</div></div>';
+      (p.focus ? '<div class="area">' + esc(p.focus[lang]) + '</div>' : '') + '</div></div>';
   }
   render.people = function () {
     function group(role) { return MT_PEOPLE.filter(function (p) { return p.role === role; }); }
