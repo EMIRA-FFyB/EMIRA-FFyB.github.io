@@ -187,9 +187,9 @@
   }
   function secRead() {
     var steps = [
-      [t('El espectro de rutina', 'The routine spectrum'), t('El mismo perfil de proteínas que el laboratorio usa para identificar la especie.', 'The same protein profile the lab uses to identify the species.')],
+      [t('El espectro', 'The spectrum'), t('De bajo peso, el perfil de proteínas que el laboratorio usa para identificar la especie; de alto peso, el rango donde se busca la proteína madura.', 'Low mass, the protein profile the lab uses to identify the species; high mass, the range where the mature protein is sought.')],
       [t('Detección de picos', 'Peak detection'), t('Línea de base, suavizado y cada pico que supera el ruido.', 'Baseline, smoothing and every peak above the noise.')],
-      [t('Picos de interés', 'Peaks of interest'), t('Los asociados a un mecanismo: la enzima o marcadores que la acompañan.', 'Those linked to a mechanism: the enzyme or markers that travel with it.')],
+      [t('Picos de interés', 'Peaks of interest'), t('Los asociados a un mecanismo: la proteína madura de la enzima o marcadores que la acompañan.', 'Those linked to a mechanism: the mature enzyme protein or markers that travel with it.')],
       [t('Lectura del resultado', 'Reading the result'), t('Positivo si están, negativo si faltan; se confirma con el método de referencia.', 'Positive if present, negative if absent; confirmed with the reference method.')],
     ];
     return '<section class="hsec anim"><div class="wrap">' +
