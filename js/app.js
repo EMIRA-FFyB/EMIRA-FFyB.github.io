@@ -11,6 +11,31 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
+  // Nombres de microorganismos y de genes en cursiva (blaKPC-2 → bla con subíndice): se aplica sobre el texto ya armado de cada sección (no toca SVG ni lo que ya está en cursiva).
+  var TAXON = /\b(?:(?:Klebsiella|Escherichia|Proteus|Staphylococcus|Pseudomonas|Achromobacter|Acinetobacter|Enterobacter|Citrobacter|Serratia|Salmonella|Morganella|Providencia)(?: (?:pneumoniae|oxytoca|coli|aureus|aeruginosa|mirabilis|baumannii|cloacae|freundii|marcescens|enterica|morganii|xylosoxidans))?|[KEPSA]\. (?:pneumoniae|coli|aureus|aeruginosa|mirabilis|baumannii)|Enterobacterales|Enterobacteriaceae|mcr-\d+(?:\.\d+)?|bla[A-Z]{2,5}(?:-\d+)?|hicAB)\b/g;
+  function cursivaTaxones(el) {
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        return n.parentNode.closest('svg, i, em, script, style, textarea, input') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) { TAXON.lastIndex = 0; if (TAXON.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode); }
+    nodes.forEach(function (n) {
+      var frag = document.createDocumentFragment(), txt = n.nodeValue, last = 0, m;
+      TAXON.lastIndex = 0;
+      while ((m = TAXON.exec(txt))) {
+        frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        var i = document.createElement('i');
+        if (/^bla[A-Z]/.test(m[0])) { i.textContent = 'bla'; var sub = document.createElement('sub'); sub.textContent = m[0].slice(3); i.appendChild(sub); }
+        else i.textContent = m[0];
+        frag.appendChild(i);
+        last = m.index + m[0].length;
+      }
+      frag.appendChild(document.createTextNode(txt.slice(last)));
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
   function doiLink(doi, label) {
     return '<a href="https://doi.org/' + esc(doi) + '" target="_blank" rel="noopener">' + (label || 'doi:' + esc(doi)) + '</a>';
   }
@@ -689,6 +714,7 @@
       var html = '', n = 0;
       MT_PUBS.forEach(function (p, i) { if (visible(p)) { n++; html += pubItem(p, true).replace('<article>', '<article data-i="' + i + '">'); } });
       main.querySelector('#pub-list').innerHTML = html || '<p class="muted">' + t('No hay artículos con esos filtros.', 'No papers match these filters.') + '</p>';
+      cursivaTaxones(main.querySelector('#pub-list'));
       main.querySelector('#pub-count').textContent = n + ' ' + t('artículos', 'papers') + (pubYears ? ' · ' + pubYears[0] + (pubYears[1] !== pubYears[0] ? '–' + pubYears[1] : '') : '');
     }
     function refresh() { drawChart(); drawList(); }
@@ -731,7 +757,9 @@
       '<section><div class="wrap"><div class="tools">' + MT_TOOLS.map(function (x) {
         var d = x[lang];
         return '<article class="tool"><div class="top"><div class="tlogo sm">' + toolLogo(x.key) + '</div><h3>' + esc(x.name) + '</h3><span class="ver">' + esc(x.version) + '</span></div>' +
-          '<div class="kind">' + esc(d.kind) + '</div><p>' + esc(d.d) + '</p><div class="au">' + esc(x.authors) + '</div>' +
+          '<div class="kind">' + esc(d.kind) + '</div><p>' + esc(d.d) + '</p>' +
+          (d.does ? '<div class="does"><b>' + t('Qué se puede hacer', 'What you can do') + '</b><ul>' + d.does.map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('') + '</ul></div>' : '') +
+          '<div class="au">' + esc(x.authors) + '</div>' +
           '<div class="foot">' + toolStatus(x) + (x.doi ? doiLink(x.doi) : '') +
           (x.links || []).map(function (l) { return '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label[lang]) + ' ↗</a>'; }).join('') +
           '</div></article>';
@@ -827,6 +855,7 @@
     document.getElementById('menu').setAttribute('aria-label', t('Menú', 'Menu'));
     var main = document.getElementById('main');
     main.innerHTML = '<div class="page">' + render[page]() + '</div>';
+    cursivaTaxones(main);
     document.getElementById('pie').innerHTML = footer();
     var name = PAGES.filter(function (p) { return p[0] === page; })[0];
     document.title = (page === 'home' ? '' : (lang === 'es' ? name[1] : name[2]) + ' · ') + 'EMIRA · IBaViM · FFyB–UBA';

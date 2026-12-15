@@ -280,8 +280,22 @@ const MT_TOOLS = [
     name: 'MALDI-ONE',
     icon: 'monitor',
     version: 'v1.0-beta · 2026',
-    es: { kind: 'Aplicación de escritorio (macOS y Windows)', d: 'Visualización y preprocesamiento de espectros MALDI-TOF de distintas plataformas y formatos: carga, preprocesamiento, señales, control de calidad y biomarcadores.', access: 'Acceso por solicitud en Zenodo' },
-    en: { kind: 'Desktop application (macOS and Windows)', d: 'Visualization and preprocessing of MALDI-TOF spectra from different platforms and formats: loading, preprocessing, signals, quality control and biomarkers.', access: 'Access on request via Zenodo' },
+    es: { kind: 'Aplicación de escritorio (macOS y Windows)', d: 'Programa para abrir, revisar y preprocesar en un mismo lugar espectros MALDI-TOF de distintos equipos, sin programar.', access: 'Acceso por solicitud en Zenodo',
+      does: [
+        'Abrir carpetas fid de Bruker, mzML, mzXML, XML de Bruker y listas de picos TXT o CSV.',
+        'Preprocesar con el flujo de MALDIquant: suavizado, corrección de línea de base, normalización, detección y alineamiento de picos.',
+        'Calibrar la masa con un estándar (BTS, Protein Standard I y II) o de forma relativa o interna.',
+        'Comparar espectros en vista múltiple o 3D, etiquetar picos y exportar figuras en PNG o JPEG.',
+        'Revisar la calidad de cada espectro, ver picos biomarcadores, etiquetar muestras y exportar a MicrobeNet.'
+      ] },
+    en: { kind: 'Desktop application (macOS and Windows)', d: 'Software to open, inspect and preprocess MALDI-TOF spectra from different instruments in one place, with no coding.', access: 'Access on request via Zenodo',
+      does: [
+        'Open Bruker fid folders, mzML, mzXML, Bruker XML and TXT or CSV peak lists.',
+        'Preprocess with the MALDIquant workflow: smoothing, baseline correction, normalization, peak detection and alignment.',
+        'Calibrate mass with a standard (BTS, Protein Standard I and II), or with relative or internal calibration.',
+        'Compare spectra in multi-panel or 3D view, label peaks and export figures as PNG or JPEG.',
+        'Check the quality of each spectrum, view biomarker peaks, label samples and export to MicrobeNet.'
+      ] },
     authors: 'Martínez JA, Figueroa-Espinosa R, Barraza L, Di Conza JA.',
     doi: '10.5281/zenodo.24650852',
   },
@@ -290,8 +304,20 @@ const MT_TOOLS = [
     name: 'MALDI-ONE web',
     icon: 'globe',
     version: 'v1.0-beta · 2026',
-    es: { kind: 'Versión para el navegador', d: 'Las funciones principales de MALDI-ONE en el navegador, sin instalación: el procesamiento corre en la computadora del usuario.', access: 'Acceso por solicitud en Zenodo' },
-    en: { kind: 'Browser version', d: 'The core features of MALDI-ONE in the browser, with no installation: processing runs on the user’s computer.', access: 'Access on request via Zenodo' },
+    es: { kind: 'Versión para el navegador', d: 'Las funciones principales de MALDI-ONE en el navegador, sin instalar nada. Los espectros se procesan en la computadora del usuario y no se suben a ningún servidor.', access: 'Acceso por solicitud en Zenodo',
+      does: [
+        'Abrir carpetas fid de Bruker, mzML, mzXML, XML de Bruker y listas de picos TXT o CSV.',
+        'Preprocesar con pyMALDI y detectar picos, con etiquetas y una tabla donde se pueden agregar picos a mano.',
+        'Revisar la calidad de los espectros, ver picos biomarcadores y etiquetar muestras.',
+        'Exportar los espectros a MicrobeNet.'
+      ] },
+    en: { kind: 'Browser version', d: 'The core features of MALDI-ONE in the browser, with nothing to install. Spectra are processed on the user’s computer and never uploaded to a server.', access: 'Access on request via Zenodo',
+      does: [
+        'Open Bruker fid folders, mzML, mzXML, Bruker XML and TXT or CSV peak lists.',
+        'Preprocess with pyMALDI and detect peaks, with labels and a table where peaks can be added by hand.',
+        'Check spectrum quality, view biomarker peaks and label samples.',
+        'Export spectra to MicrobeNet.'
+      ] },
     authors: 'Martínez JA, Figueroa-Espinosa R, Barraza L, Di Conza JA.',
     doi: '10.5281/zenodo.24651427',
   },
@@ -300,8 +326,20 @@ const MT_TOOLS = [
     name: 'MALDI-TAG',
     icon: 'tag',
     version: 'v1.0.0 · 2026',
-    es: { kind: 'Página web · licencia MIT', d: 'Nombra y ordena los espectros VITEK MS (.mzML) según la placa, listos para el análisis.', access: 'Abierta' },
-    en: { kind: 'Web page · MIT license', d: 'Names and sorts VITEK MS spectra (.mzML) by target plate, ready for analysis.', access: 'Open' },
+    es: { kind: 'Página web · licencia MIT', d: 'El VITEK MS PRIME descarga cada espectro con un código, sin el nombre del pocillo. MALDI-TAG le devuelve a cada archivo el nombre que le pusiste en la placa. Todo ocurre en el navegador: los archivos no salen de la computadora.', access: 'Abierta',
+      does: [
+        'Escribir el nombre de cada pocillo en una grilla con la forma de la placa; se pueden cargar varias placas.',
+        'Subir los .mzML tal como los descarga el equipo, o la carpeta completa.',
+        'Ver en colores qué pocillos tienen sus tres archivos, a cuáles les falta alguno y cuáles no tienen calidad GOOD.',
+        'Descargar un ZIP con las carpetas IVD, RUO y RAW, con cada archivo nombrado como su pocillo; el espectro no se modifica.'
+      ] },
+    en: { kind: 'Web page · MIT license', d: 'The VITEK MS PRIME downloads each spectrum under a code, without the well name. MALDI-TAG gives each file back the name you wrote on the plate. Everything runs in the browser: files never leave the computer.', access: 'Open',
+      does: [
+        'Type each well’s name in a grid shaped like the target plate; several plates can be added.',
+        'Upload the .mzML files exactly as the instrument downloads them, or the whole folder.',
+        'See in colour which wells have all three files, which are missing one and which are not of GOOD quality.',
+        'Download a ZIP with IVD, RUO and RAW folders, each file named after its well; the spectrum is not modified.'
+      ] },
     authors: 'Martínez JA, Figueroa-Espinosa R, Nuske E, Barraza L, Rago L, Di Conza JA.',
     doi: '10.5281/zenodo.23770115',
     links: [
@@ -313,8 +351,20 @@ const MT_TOOLS = [
     name: 'pyMALDI',
     icon: 'code',
     version: 'v0.2.0 · 2026',
-    es: { kind: 'Biblioteca de Python · licencia MIT', d: 'Lectura y preprocesamiento de espectros MALDI-TOF en Python (fid de Bruker, mzML, VITEK MS), con paridad numérica verificada frente a MALDIquant.', access: 'Abierta' },
-    en: { kind: 'Python library · MIT license', d: 'Reading and preprocessing of MALDI-TOF spectra in Python (Bruker fid, mzML, VITEK MS), with numerical parity verified against MALDIquant.', access: 'Open' },
+    es: { kind: 'Biblioteca de Python · licencia MIT', d: 'Biblioteca de Python para leer y preprocesar espectros MALDI-TOF con los mismos resultados que MALDIquant (R). Es el motor de MALDI-ONE y MALDI-ARC.', access: 'Abierta',
+      does: [
+        'Leer carpetas fid de Bruker sin convertirlas, además de mzML, mzXML, XML de Bruker y listas de picos TXT o CSV.',
+        'Aplicar el flujo de MALDIquant: transformación, suavizado, línea de base, calibración, detección y alineamiento de picos.',
+        'Obtener resultados numéricos comprobados frente a MALDIquant y MALDIquantForeign.',
+        'Usarla en scripts propios para procesar muchos espectros a la vez.'
+      ] },
+    en: { kind: 'Python library · MIT license', d: 'Python library to read and preprocess MALDI-TOF spectra with the same results as MALDIquant (R). It is the engine of MALDI-ONE and MALDI-ARC.', access: 'Open',
+      does: [
+        'Read Bruker fid folders without conversion, as well as mzML, mzXML, Bruker XML and TXT or CSV peak lists.',
+        'Apply the MALDIquant workflow: transformation, smoothing, baseline correction, calibration, peak detection and alignment.',
+        'Get numerical results verified against MALDIquant and MALDIquantForeign.',
+        'Use it in your own scripts to process many spectra at once.'
+      ] },
     authors: 'Martínez JA, Figueroa-Espinosa R, Barraza L, Di Conza JA.',
     doi: '10.5281/zenodo.23349846',
   },
@@ -323,8 +373,20 @@ const MT_TOOLS = [
     name: 'MALDI-ARC',
     icon: 'cpu',
     version: 'v2 · 2026',
-    es: { kind: 'Clasificador (herramienta de investigación)', d: 'Lee el mecanismo de carbapenemasa (KPC o NDM) de Klebsiella pneumoniae desde el espectro MALDI-TOF de rutina (Bruker y VITEK MS).', access: 'DOI en trámite' },
-    en: { kind: 'Classifier (research tool)', d: 'Reads the carbapenemase mechanism (KPC or NDM) of Klebsiella pneumoniae from the routine MALDI-TOF spectrum (Bruker and VITEK MS).', access: 'DOI pending' },
+    es: { kind: 'Clasificador (herramienta de investigación)', d: 'Página que lee mecanismos de resistencia desde el espectro MALDI-TOF de rutina, sin pasos de laboratorio adicionales. Acepta Bruker microflex (carpetas fid en un .zip) y VITEK MS (lista de picos .txt o espectro crudo .mzML) e informa el resultado por cepa.', access: 'DOI en trámite',
+      does: [
+        'Detectar KPC en Klebsiella pneumoniae por sus picos marcadores, en cualquier aislamiento.',
+        'Distinguir KPC de NDM en aislamientos con carbapenemasa ya confirmada.',
+        'Detectar el marcador de mcr-1 (6.650 Da, plásmido IncI2) en Escherichia coli.',
+        'Ver para cada cepa si la lectura es confirmada, probable o indeterminada.'
+      ] },
+    en: { kind: 'Classifier (research tool)', d: 'Web page that reads resistance mechanisms from the routine MALDI-TOF spectrum, with no extra laboratory steps. It accepts Bruker microflex (fid folders in a .zip) and VITEK MS (.txt peak list or raw .mzML spectrum) and reports the result per strain.', access: 'DOI pending',
+      does: [
+        'Detect KPC in Klebsiella pneumoniae from its marker peaks, in any isolate.',
+        'Tell KPC from NDM in isolates with a confirmed carbapenemase.',
+        'Detect the mcr-1 marker (6,650 Da, IncI2 plasmid) in Escherichia coli.',
+        'See for each strain whether the reading is confirmed, probable or indeterminate.'
+      ] },
     authors: 'Martínez JA, Figueroa-Espinosa R, Barraza L, Di Conza JA.',
     doi: null,
   },
