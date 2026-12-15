@@ -7,7 +7,7 @@ const MT_CONTACT = 'equipomladiffyb@gmail.com';
 const MT_PEOPLE = [
   {
     key: 'diconza',
-    name: 'José Alejandro Di Conza',
+    name: 'José Alejandro Di Conza, PhD',
     title: { es: 'Director', en: 'Director' },
     affil: { es: 'IBaViM, FFyB–UBA · CONICET', en: 'IBaViM, FFyB–UBA · CONICET' },
     bio: {
@@ -19,7 +19,7 @@ const MT_PEOPLE = [
   },
   {
     key: 'roque',
-    name: 'Roque Figueroa-Espinosa',
+    name: 'Roque Figueroa-Espinosa, PhD',
     title: { es: 'Integrante', en: 'Member' },
     affil: { es: 'IBaViM, FFyB–UBA · CONICET', en: 'IBaViM, FFyB–UBA · CONICET' },
     focus: { es: 'Tesis doctoral (2023): «Detección y caracterización rápida de β-lactamasas de relevancia clínica en bacilos gram negativos»', en: 'PhD thesis (2023): “Rapid detection and characterization of clinically relevant β-lactamases in Gram-negative bacilli”' },
@@ -28,7 +28,7 @@ const MT_PEOPLE = [
   },
   {
     key: 'jerson',
-    name: 'Jerson Andrés Martínez',
+    name: 'Jerson Andrés Martínez, PhD(c)',
     title: { es: 'Tesista doctoral', en: 'PhD candidate' },
     affil: { es: 'IBaViM, FFyB–UBA · CONICET', en: 'IBaViM, FFyB–UBA · CONICET' },
     focus: { es: 'Tesis doctoral: «MALDI-TOF y Machine Learning para la detección rápida de resistencia antimicrobiana en K. pneumoniae y otras enterobacterias de relevancia clínica»', en: 'PhD thesis: “MALDI-TOF and machine learning for rapid detection of antimicrobial resistance in K. pneumoniae and other clinically relevant Enterobacterales”' },
@@ -37,7 +37,7 @@ const MT_PEOPLE = [
   },
   {
     key: 'ezequiel',
-    name: 'Ezequiel Nuske',
+    name: 'Ezequiel Nuske, MSc',
     title: { es: 'Integrante', en: 'Member' },
     affil: { es: 'IBaViM, FFyB–UBA', en: 'IBaViM, FFyB–UBA' },
     focus: { es: 'Tesis de maestría (Biología Molecular Médica, UBA): «Caracterización de resistencia a quinolonas en aislamientos de Enterobacterales provenientes de animales de compañía»', en: 'MSc thesis (Medical Molecular Biology, UBA): “Characterization of quinolone resistance in Enterobacterales isolates from companion animals”' },
@@ -64,7 +64,7 @@ const MT_PEOPLE = [
   },
   {
     key: 'gutkind',
-    name: 'Gabriel Gutkind',
+    name: 'Gabriel Gutkind, PhD',
     title: { es: 'Colaborador', en: 'Collaborator' },
     affil: { es: 'IBaViM, FFyB–UBA · CONICET', en: 'IBaViM, FFyB–UBA · CONICET' },
     focus: { es: 'Línea de investigación: «Detección rápida de resistencias antimicrobianas mediante espectrometría de masas MALDI-TOF»', en: 'Research line: “Rapid detection of antimicrobial resistance by MALDI-TOF mass spectrometry”' },
@@ -73,7 +73,7 @@ const MT_PEOPLE = [
   },
   {
     key: 'agustina',
-    name: 'Agustina Costa',
+    name: 'Agustina Costa, PhD',
     title: { es: 'Colaboradora', en: 'Collaborator' },
     affil: { es: 'ANLIS «Dr. Carlos G. Malbrán»', en: 'ANLIS “Dr. Carlos G. Malbrán”' },
     focus: { es: 'Tesis doctoral (2023): «Detección de β-lactamasas en Enterobacterales empleando espectrometría de masas MALDI-TOF»', en: 'PhD thesis (2023): “Detection of β-lactamases in Enterobacterales using MALDI-TOF mass spectrometry”' },
