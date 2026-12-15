@@ -510,7 +510,10 @@
       }).join('') + '</ol>' +
       '<div class="platforms"><span class="k">' + t('plataformas', 'platforms') + '</span><b>Bruker</b><span class="sep">·</span><b>bioMérieux</b></div>' +
       '</div></section>' +
-      explorable();
+      explorable() +
+      '<section><div class="wrap"><div class="cta" style="margin-top:0"><div><h3>' + t('¿Querés analizar tus espectros o explorar otra línea de investigación con MALDI-TOF?', 'Want to analyse your spectra or explore another research line with MALDI-TOF?') + '</h3>' +
+      '<p>' + t('Escribinos y conversemos sobre cómo trabajar juntos.', 'Write to us and let’s talk about working together.') + '</p></div>' +
+      '<a class="btn p" href="#contact">' + t('Escribinos', 'Get in touch') + ' →</a></div></div></section>';
   };
 
   // ---------- Explicación explorable: detección de picos ----------

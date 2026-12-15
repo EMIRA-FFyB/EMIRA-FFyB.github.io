@@ -232,7 +232,7 @@ p.body { color: var(--fg-2); max-width: 46em; }
 .news p { margin: 0; color: var(--fg-2); font-size: 15px; }
 
 /* Tesis */
-.theses article { display: grid; grid-template-columns: 110px 1fr 200px; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.theses article { display: grid; grid-template-columns: 110px 1fr 250px; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .theses .y { font-family: var(--mono); font-size: 12.5px; color: var(--accent); }
 .theses h3 { margin: 0 0 4px; font-size: 1.15rem; line-height: 1.35; }
 .theses .who { font-size: 14px; color: var(--fg-3); }
@@ -579,3 +579,5 @@ main p, .person p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
   .news article .chip { grid-column: 2; justify-self: start; }
   .nfig { width: 80px; height: 60px; }
 }
+/* Tesis: la etiqueta del nivel puede ocupar dos líneas */
+.theses .chip { display: inline-block; white-space: normal; line-height: 1.4; border-radius: 10px; }
