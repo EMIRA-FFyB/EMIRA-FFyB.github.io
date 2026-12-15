@@ -3,6 +3,12 @@
 // Integrantes: autores de MALDI-TAG (Zenodo 10.5281/zenodo.23770115).
 
 const MT_CONTACT = 'equipomaldiffyb@gmail.com';
+// Correos que se muestran en Contacto y al pie (el formulario escribe a MT_CONTACT)
+const MT_EMAILS = [
+  { mail: MT_CONTACT, label: { es: 'EMIRA', en: 'EMIRA' } },
+  { mail: 'jdiconza@ffyb.uba.ar', label: { es: 'José Alejandro Di Conza (director)', en: 'José Alejandro Di Conza (director)' } },
+  { mail: 'resistenciarenaem@gmail.com', label: { es: 'Proyectos', en: 'Projects' } },
+];
 
 const MT_PEOPLE = [
   {
@@ -657,4 +663,4 @@ const MT_THESES = [
   },
 ];
 
-Object.assign(window, { MT_CONTACT, MT_PEOPLE, MT_LINES, MT_PUBS, MT_TOOLS, MT_RENAEM, MT_EVENTS, MT_AWARDS, MT_NEWS, MT_THESES });
+Object.assign(window, { MT_CONTACT, MT_EMAILS, MT_PEOPLE, MT_LINES, MT_PUBS, MT_TOOLS, MT_RENAEM, MT_EVENTS, MT_AWARDS, MT_NEWS, MT_THESES });

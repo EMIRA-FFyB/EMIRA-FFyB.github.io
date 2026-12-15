@@ -585,3 +585,8 @@ main p, .person p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 }
 /* Tesis: la etiqueta del nivel puede ocupar dos líneas */
 .theses .chip { display: inline-block; white-space: normal; line-height: 1.4; border-radius: 10px; }
+
+/* correos en Contacto y al pie: etiqueta chica arriba de cada dirección */
+.mail { display: block; margin: 0 0 8px; }
+.mail small { display: block; font-size: 12px; color: var(--fg-3); }
+.mail a { word-break: break-all; }

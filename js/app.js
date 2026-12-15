@@ -815,7 +815,7 @@
     return pageHead(t('Contacto', 'Contact'), t('Escribinos', 'Get in touch'), t('Colaboraciones académicas, asesoramiento en análisis de espectros, consultas sobre tesis o sobre nuestras herramientas.', 'Academic collaborations, advice on spectral analysis, thesis enquiries or questions about our tools.')) +
       '<section><div class="wrap contact"><div>' +
       '<div class="box"><span class="k">' + t('laboratorio', 'lab') + '</span><p><b>IBaViM · ' + t('Cátedra de Microbiología', 'Microbiology Chair') + '</b><br>FFyB — UBA<br>Junín 956<br>C1113AAD, Buenos Aires, Argentina</p></div>' +
-      '<div class="box"><span class="k">' + t('correo', 'email') + '</span><p><a href="mailto:' + MT_CONTACT + '">' + MT_CONTACT + '</a></p></div>' +
+      '<div class="box"><span class="k">' + t('correo', 'email') + '</span><p>' + correos() + '</p></div>' +
       '</div><form id="form-contacto">' +
       '<div><label for="c-name">' + t('Nombre', 'Name') + '</label><input id="c-name" name="name" required></div>' +
       '<div><label for="c-inst">' + t('Institución', 'Institution') + '</label><input id="c-inst" name="institution"></div>' +
@@ -837,11 +837,16 @@
       return '<a href="#' + p[0] + '"' + (p[0] === page ? ' class="on" aria-current="page"' : '') + '>' + (lang === 'es' ? p[1] : p[2]) + '</a>';
     }).join('');
   }
+  function correos() {
+    return MT_EMAILS.map(function (e) {
+      return '<span class="mail"><small>' + esc(e.label[lang]) + '</small><a href="mailto:' + esc(e.mail) + '">' + esc(e.mail) + '</a></span>';
+    }).join('');
+  }
   function footer() {
     return '<div class="wrap"><div class="grid">' +
       '<div><b>EMIRA</b>' + t('Equipo MALDI-TOF para la Identificación de Resistencia Antimicrobiana. IBaViM, Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires.', 'MALDI-TOF team for the identification of antimicrobial resistance. IBaViM, School of Pharmacy and Biochemistry, University of Buenos Aires.') + '</div>' +
       '<div><b>' + t('Dirección', 'Address') + '</b>Junín 956<br>C1113AAD, Buenos Aires</div>' +
-      '<div><b>' + t('Contacto', 'Contact') + '</b><a href="mailto:' + MT_CONTACT + '">' + MT_CONTACT + '</a></div>' +
+      '<div><b>' + t('Contacto', 'Contact') + '</b>' + correos() + '</div>' +
       '</div><div class="legal">© ' + new Date().getFullYear() + ' EMIRA · IBaViM · FFyB–UBA</div></div>';
   }
   function draw(scroll) {
