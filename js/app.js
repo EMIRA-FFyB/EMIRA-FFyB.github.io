@@ -31,7 +31,7 @@
   ];
   // Mientras las demás secciones se revisan, solo se publican las de ABIERTAS: el menú muestra el resto en gris con «Próximamente».
   // En el servidor local (localhost) se ven todas, para revisarlas. Para publicarlas todas, poner SOLO_INICIO = false.
-  var SOLO_INICIO = !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var SOLO_INICIO = false; // todas las pestañas publicadas; para volver a bloquear: !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
   var ABIERTAS = ['home', 'about', 'research', 'people', 'contact'];
   function abierta(id) { return !SOLO_INICIO || ABIERTAS.indexOf(id) >= 0; }
   function moreLink(id, text) { return abierta(id) ? '<a class="more" href="#' + id + '">' + text + ' →</a>' : ''; }
@@ -88,7 +88,7 @@
     var s = '<svg class="spec' + (o.on ? ' on' : '') + '" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="' + (o.labels || o.fit ? 'xMidYMid meet' : 'none') + '" aria-hidden="true">' +
       '<path class="area" d="' + d + ' L' + W + ',' + base + ' L0,' + base + ' Z"/>' +
       '<path class="curve" pathLength="1" d="' + d + '"/>';
-    peaks.forEach(function (p, i) {
+    if (!o.bare) peaks.forEach(function (p, i) {
       var px = (p[0] * k).toFixed(1), py = (y(p[0] * k) - 5).toFixed(1), delay = (0.9 + i * 0.05).toFixed(2) + 's';
       var m = p[3] ? ' m' : '';
       s += '<line class="pk' + m + '" x1="' + px + '" y1="' + base + '" x2="' + px + '" y2="' + py + '" style="transition-delay:' + delay + '"/>';
@@ -101,7 +101,7 @@
   function fullSpectrum(h, seed) { return '<div class="spec-full" data-h="' + h + '" data-seed="' + seed + '"></div>'; }
   function fillFull(el, on) {
     var W = Math.max(320, Math.round(el.clientWidth)), H = +el.dataset.h;
-    el.innerHTML = spectrum({ w: W, h: H, peaks: genPeaks(18, W - 18, 62, +el.dataset.seed), dots: true, fit: true, wide: 1.6, on: on });
+    el.innerHTML = spectrum({ w: W, h: H, peaks: genPeaks(18, W - 18, 62, +el.dataset.seed), bare: true, fit: true, wide: 1.6, on: on });
   }
   function pageHead(kicker, title, lede) {
     return '<div class="phead"><div class="wrap"><div class="tag">' + kicker + '</div><h1>' + title + '</h1>' +
@@ -733,34 +733,46 @@
           (x.links || []).map(function (l) { return '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label[lang]) + ' ↗</a>'; }).join('') +
           '</div></article>';
       }).join('') + '</div>' +
-      '<p class="note">' + t('Son herramientas de investigación: ninguna es un dispositivo médico ni reemplaza los métodos de referencia.', 'These are research tools: none is a medical device or replaces reference methods.') + '</p>' +
+      '<p class="note">' + t('Son herramientas de investigación: ninguna reemplaza los métodos de referencia.', 'These are research tools: none replaces reference methods.') + '</p>' +
       '</div></section>';
   };
 
   render.events = function () {
     return pageHead(t('Congresos', 'Congresses'), t('Congresos y RENAEM', 'Congresses and RENAEM'),
-      t('Trabajos presentados por integrantes del grupo, verificados con los certificados de cada evento.', 'Work presented by group members, checked against each event’s certificates.')) +
+      t('Trabajos presentados por integrantes del grupo, verificados con los certificados y los libros de resúmenes de cada evento.', 'Work presented by group members, checked against each event’s certificates and abstract books.')) +
       '<section><div class="wrap"><div class="renaem"><div class="k">RENAEM</div><p>' + esc(MT_RENAEM[lang]) + '</p></div>' +
       MT_EVENTS.map(function (ev) {
-        return '<div class="event"><div><div class="when">' + esc(ev.date[lang]) + '</div><h3>' + esc(ev.name) + '</h3><div class="where">' + esc(ev.place) + '</div><div class="full">' + esc(ev.full[lang]) + '</div></div><div>' +
+        return '<div class="event"><div><div class="when">' + esc(ev.date[lang]) + '</div><h3>' + esc(ev.name) + '</h3>' + (ev.place ? '<div class="where">' + esc(ev.place) + '</div>' : '') + '<div class="full">' + esc(ev.full[lang]) + '</div></div><div>' +
           ev.items.map(function (it) {
             return '<div class="it"><div class="ty">' + esc(it.type[lang]) + '</div>' + (it.title ? '<div class="ti">' + esc(it.title) + '</div>' : '') +
-              '<div class="au">' + esc(it.authors) + '</div>' + (it.award ? '<div class="prize">' + esc(it.award[lang]) + '</div>' : '') + '</div>';
+              (it.authors ? '<div class="au">' + esc(it.authors) + '</div>' : '') + (it.award ? '<div class="prize">' + esc(it.award[lang]) + '</div>' : '') + '</div>';
           }).join('') + '</div></div>';
       }).join('') + '</div></section>';
   };
 
-  var NEWS_TAG_EN = { 'Software': 'Software', 'Publicación': 'Paper', 'Congreso': 'Congress', 'Premio': 'Award' };
+  var NEWS_TAG_EN = { 'Software': 'Software', 'Publicación': 'Paper', 'Congreso': 'Congress', 'Premio': 'Award', 'Tesis': 'Thesis' };
+  // Un dibujo para cada tipo de novedad
+  function newsFig(tag) {
+    var wave = 'M14 62 L30 62 L36 40 L42 62 L52 62 L58 30 L64 62 L76 62 L82 48 L88 62 L106 62';
+    var g = {
+      'Publicación': '<rect class="nf-l" x="32" y="10" width="56" height="70" rx="4"/><path class="nf-l" d="M42 24h36M42 32h36M42 40h24"/><path class="nf-a" d="M42 66 L50 66 L54 52 L58 66 L64 66 L68 46 L72 66 L78 66"/>',
+      'Software': '<rect class="nf-l" x="12" y="12" width="96" height="66" rx="6"/><path class="nf-l" d="M12 24h96"/><circle class="nf-f" cx="20" cy="18" r="2"/><circle class="nf-f" cx="27" cy="18" r="2"/><circle class="nf-f" cx="34" cy="18" r="2"/><path class="nf-a" d="' + wave + '"/>',
+      'Congreso': '<rect class="nf-l" x="22" y="8" width="76" height="52" rx="3"/><path class="nf-l" d="M60 60v10M44 84l16-14 16 14"/><rect class="nf-f" x="34" y="38" width="8" height="14"/><rect class="nf-f" x="48" y="28" width="8" height="24"/><rect class="nf-a2" x="62" y="20" width="8" height="32"/><rect class="nf-f" x="76" y="34" width="8" height="18"/>',
+      'Premio': '<path class="nf-r" d="M46 8l14 34 14-34"/><circle class="nf-a2" cx="60" cy="58" r="22"/><circle class="nf-l" cx="60" cy="58" r="14"/>',
+      'Tesis': '<path class="nf-a2" d="M60 18 L104 36 L60 54 L16 36 Z"/><path class="nf-l" d="M34 44v18c0 6 12 12 26 12s26-6 26-12V44"/><path class="nf-l" d="M96 40v22"/><circle class="nf-f" cx="96" cy="64" r="3"/>',
+    }[tag] || '';
+    return '<div class="nfig"><svg viewBox="0 0 120 90" aria-hidden="true">' + g + '</svg></div>';
+  }
   render.news = function () {
     return pageHead(t('Novedades', 'News'), t('Últimas noticias', 'Latest news')) +
       '<section><div class="wrap"><div class="news">' + MT_NEWS.map(function (n) {
-        return '<article><div class="dt">' + esc(n.date) + '</div><div><h3>' + esc(n[lang].t) + '</h3><p>' + esc(n[lang].d) + '</p></div>' +
+        return '<article>' + newsFig(n.tag) + '<div><div class="dt">' + esc(n.date) + '</div><h3>' + esc(n[lang].t) + '</h3><p>' + esc(n[lang].d) + '</p></div>' +
           '<span class="chip">' + esc(lang === 'en' ? NEWS_TAG_EN[n.tag] || n.tag : n.tag) + '</span></article>';
       }).join('') + '</div></div></section>';
   };
 
   render.teaching = function () {
-    return pageHead(t('Formación', 'Training'), t('Tesis', 'Theses'), t('Tesis en curso dentro del grupo.', 'Ongoing theses in the group.')) +
+    return pageHead(t('Formación', 'Training'), t('Tesis', 'Theses'), t('Tesis del grupo, en curso y defendidas.', 'Theses in the group, ongoing and completed.')) +
       '<section><div class="wrap"><div class="theses">' + MT_THESES.map(function (th) {
         return '<article><div class="y">' + esc(th.year[lang]) + '</div><div><h3>' + esc(th[lang]) + '</h3><div class="who">' + esc(th.student) + '</div></div><div><span class="chip">' + esc(th.level[lang]) + '</span></div></article>';
       }).join('') + '</div>' +

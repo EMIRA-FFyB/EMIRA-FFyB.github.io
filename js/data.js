@@ -306,7 +306,6 @@ const MT_TOOLS = [
     doi: '10.5281/zenodo.23770115',
     links: [
       { label: { es: 'Abrir', en: 'Open' }, href: 'https://jamezloz.github.io/MALDI-TAG/' },
-      { label: { es: 'Código', en: 'Code' }, href: 'https://github.com/jamezloz/MALDI-TAG' },
     ],
   },
   {
@@ -318,9 +317,6 @@ const MT_TOOLS = [
     en: { kind: 'Python library · MIT license', d: 'Reading and preprocessing of MALDI-TOF spectra in Python (Bruker fid, mzML, VITEK MS), with numerical parity verified against MALDIquant.', access: 'Open' },
     authors: 'Martínez JA, Figueroa-Espinosa R, Barraza L, Di Conza JA.',
     doi: '10.5281/zenodo.23349846',
-    links: [
-      { label: { es: 'Código', en: 'Code' }, href: 'https://github.com/jamezloz/pyMALDI' },
-    ],
   },
   {
     key: 'maldi-arc',
@@ -342,6 +338,20 @@ const MT_RENAEM = {
 };
 
 const MT_EVENTS = [
+  {
+    key: 'imbs2026',
+    name: 'Translational Medicine Symposium 2026',
+    full: { es: 'Translational Medicine Symposium, organizado por la Maestría Internacional en Ciencias Biomédicas (IMBS) y el Doctorado Binacional Milstein-Köhler (UBA–Universidad de Friburgo)', en: 'Translational Medicine Symposium, organized by the International Master in Biomedical Sciences (IMBS) and the Milstein-Köhler Binational PhD (UBA–University of Freiburg)' },
+    date: { es: '10 de noviembre de 2026', en: '10 November 2026' },
+    place: 'Facultad de Farmacia y Bioquímica, UBA',
+    items: [
+      {
+        type: { es: 'Póster N.º 34', en: 'Poster no. 34' },
+        title: 'From spectral biomarkers to actionable reports: multicentre evaluation of MALDI-ARC, an open tool for carbapenemase and mcr-1 detection',
+        authors: 'Martínez-Lozano JA, Figueroa-Espinosa R, Nuske E, Barraza L, Gutkind G, Di Conza J.',
+      },
+    ],
+  },
   {
     key: 'sadebac2026',
     name: 'IX Congreso SADEBAC 2026',
@@ -367,6 +377,11 @@ const MT_EVENTS = [
       },
       {
         type: { es: 'Póster', en: 'Poster' },
+        title: 'Detección presuntiva de KPC y NDM mediante biomarcadores de MALDI-TOF MS en Klebsiella pneumoniae de muestras de vigilancia hospitalaria',
+        authors: 'Sullivan R, Martínez A, Figueroa-Espinosa R, Barraza L, Gutkind G, Relloso S, Di Conza J.',
+      },
+      {
+        type: { es: 'Póster', en: 'Poster' },
         title: 'Búsqueda de señales discriminantes por MALDI-TOF MS para diferenciar metalo-β-lactamasas VIM, NDM e IMP en Pseudomonas aeruginosa',
         authors: 'Martinelli A, Figueroa-Espinosa R, Martínez A, Alvarez C, Eiguren A, Serruto G, Gutkind G, Relloso S, Di Conza J.',
       },
@@ -375,8 +390,8 @@ const MT_EVENTS = [
   {
     key: 'renaem2025',
     renaem: true,
-    name: 'XI Encuentro de la RENAEM',
-    full: { es: 'XI Encuentro de la Red Nacional de Espectrometría de Masas', en: '11th Meeting of the National Mass Spectrometry Network' },
+    name: 'XI Taller RENAEM',
+    full: { es: 'XI Taller de la Red Nacional de Espectrometría de Masas aplicada a la Microbiología Clínica', en: '11th Workshop of the National Network of Mass Spectrometry applied to Clinical Microbiology' },
     date: { es: '3–4 de noviembre de 2025', en: '3–4 November 2025' },
     place: 'Ciudad Autónoma de Buenos Aires',
     items: [
@@ -397,22 +412,84 @@ const MT_EVENTS = [
     items: [
       {
         type: { es: 'Disertación', en: 'Invited talk' },
-        title: null,
-        authors: 'Martínez A.',
+        title: 'Evaluación de biomarcadores para detección de carbapenemasas: estudio multicéntrico en Klebsiella pneumoniae',
+        authors: 'Martínez Lozano JA.',
       },
     ],
   },
   {
     key: 'cam2024',
-    name: 'Congreso Argentino de Microbiología 2024',
-    full: { es: 'Congreso Argentino de Microbiología (CAM 2024)', en: 'Argentine Congress of Microbiology (CAM 2024)' },
+    name: 'XVI Congreso Argentino de Microbiología (CAM 2024)',
+    full: { es: 'XVI Congreso Argentino de Microbiología y V Simposio Argentino de Inocuidad Alimentaria (Asociación Argentina de Microbiología)', en: '16th Argentine Congress of Microbiology and 5th Argentine Food Safety Symposium (Argentine Association of Microbiology)' },
     date: { es: '21–23 de agosto de 2024', en: '21–23 August 2024' },
-    place: 'Buenos Aires',
+    place: 'Ciudad Autónoma de Buenos Aires',
     items: [
       {
-        type: { es: 'Trabajo presentado', en: 'Presented abstract' },
+        type: { es: 'Conferencia', en: 'Lecture' },
+        title: 'Aplicaciones de MALDI-TOF en la detección temprana de resistencias de impacto clínico',
+        authors: 'Gutkind G.',
+      },
+      {
+        type: { es: 'Trabajo V36 · Bacteriología clínica', en: 'Abstract V36 · Clinical bacteriology' },
         title: 'Predicción directa de Klebsiella pneumoniae productora de NDM y KPC mediante protocolos de espectrometría de masas MALDI-TOF de rutina',
         authors: 'Martínez A, Figueroa-Espinosa R, Costa A, González-Espinosa F, Cejas D, Marcano E, Rodríguez CH, Vay C, Gutkind G, Di Conza J.',
+      },
+      {
+        type: { es: 'Trabajo M69 · Bacteriología clínica', en: 'Abstract M69 · Clinical bacteriology' },
+        title: 'Caracterización fenotípica y molecular de Enterobacterales productores de carbapenemasas de un centro de salud de la Ciudad de Buenos Aires',
+        authors: 'Marcano E, Cejas D, Di Conza J.',
+      },
+      {
+        type: { es: 'Trabajo J105 · Microbiología ambiental', en: 'Abstract J105 · Environmental microbiology' },
+        title: 'Uso de Escherichia coli como indicadora de la exposición de la población humana a bacterias resistentes a antimicrobianos en ecosistemas acuáticos del río Paraná medio',
+        authors: 'Gonzalez MJ, Ghiglione B, Gonzalez SM, Mayora G, Rojas Molina F, Di Conza JA.',
+      },
+    ],
+  },
+  {
+    key: 'asm2024',
+    name: 'ASM Microbe 2024',
+    full: { es: 'Congreso anual de la Sociedad Americana de Microbiología (ASM)', en: 'Annual meeting of the American Society for Microbiology (ASM)' },
+    date: { es: 'Junio de 2024', en: 'June 2024' },
+    place: 'Atlanta, Estados Unidos',
+    items: [
+      {
+        type: { es: 'Póster', en: 'Poster' },
+        title: 'Direct prediction of NDM- and KPC-producing Klebsiella pneumoniae from routine MALDI-TOF mass spectra',
+        authors: null,
+      },
+    ],
+  },
+  {
+    key: 'sadi2023',
+    name: 'XXIII Congreso SADI 2023',
+    full: { es: 'XXIII Congreso de la Sociedad Argentina de Infectología', en: '23rd Congress of the Argentine Society of Infectious Diseases' },
+    date: { es: '2023', en: '2023' },
+    place: '',
+    items: [
+      {
+        type: { es: 'Póster 530-P', en: 'Poster 530-P' },
+        title: 'Detección de KPC por MALDI-TOF MS: desde los modelos experimentales a la aplicación clínica',
+        authors: 'Costa A, Figueroa Espinosa RA, Martínez A, Vay C, Fernández Canigia L, Gutkind G, Di Conza J.',
+      },
+    ],
+  },
+  {
+    key: 'sadi2021',
+    name: 'XXI Congreso SADI 2021',
+    full: { es: 'XXI Congreso de la Sociedad Argentina de Infectología', en: '21st Congress of the Argentine Society of Infectious Diseases' },
+    date: { es: '2021', en: '2021' },
+    place: '',
+    items: [
+      {
+        type: { es: 'Póster 398-P', en: 'Poster 398-P' },
+        title: 'Detección de CTX-M y KPC en enterobacterias mediante MALDI-TOF MS a partir de botellas de hemocultivo positivizadas',
+        authors: 'Costa A, Figueroa Espinosa RA, Vay C, Fernández Canigia L, Di Conza J, Gutkind G.',
+      },
+      {
+        type: { es: 'Póster 493-P', en: 'Poster 493-P' },
+        title: 'Ensayo preliminar para la detección de variantes de KPC (KPC-2, KPC-3, KPC-8 y KPC-31) por espectrometría de masas MALDI-TOF a partir de aislamientos clínicos',
+        authors: 'Figueroa Espinosa RA, Costa A, Cejas D, Magariños F, Nicola F, Rodríguez C, Vay C, Radice M, Gutkind G, Di Conza J.',
       },
     ],
   },
@@ -488,7 +565,28 @@ const MT_THESES = [
     year: { es: 'En curso', en: 'Ongoing' },
     es: 'MALDI-TOF y Machine Learning para la detección rápida de resistencia antimicrobiana en K. pneumoniae y otras enterobacterias de relevancia clínica',
     en: 'MALDI-TOF and machine learning for rapid detection of antimicrobial resistance in K. pneumoniae and other clinically relevant Enterobacterales',
-    student: 'J. A. Martínez',
+    student: 'J. A. Martínez Lozano',
+    level: { es: 'Doctorado · UBA', en: 'PhD · UBA' },
+  },
+  {
+    year: { es: '2025', en: '2025' },
+    es: 'Caracterización de resistencia a quinolonas en aislamientos de Enterobacterales provenientes de animales de compañía',
+    en: 'Characterization of quinolone resistance in Enterobacterales isolates from companion animals',
+    student: 'E. O. Nuske · ' + 'Dir.: J. A. Di Conza; dir. adj.: M. V. Rumi',
+    level: { es: 'Maestría en Biología Molecular Médica · UBA', en: 'MSc in Medical Molecular Biology · UBA' },
+  },
+  {
+    year: { es: '2023', en: '2023' },
+    es: 'Detección y caracterización rápida de β-lactamasas de relevancia clínica en bacilos gram negativos',
+    en: 'Rapid detection and characterization of clinically relevant β-lactamases in Gram-negative bacilli',
+    student: 'R. A. Figueroa Espinosa · Dir.: J. A. Di Conza',
+    level: { es: 'Doctorado · UBA', en: 'PhD · UBA' },
+  },
+  {
+    year: { es: '2023', en: '2023' },
+    es: 'Detección de β-lactamasas en Enterobacterales empleando espectrometría de masas MALDI-TOF',
+    en: 'Detection of β-lactamases in Enterobacterales using MALDI-TOF mass spectrometry',
+    student: 'A. Costa · Dir.: G. Gutkind; dir. adj.: J. A. Di Conza',
     level: { es: 'Doctorado · UBA', en: 'PhD · UBA' },
   },
 ];
