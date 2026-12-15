@@ -76,6 +76,7 @@ h1 span { color: var(--hero-accent); }
 .btn:hover { text-decoration: none; filter: brightness(1.05); }
 .btn.p { background: var(--hero-btn); color: var(--hero-btn-fg); }
 .btn.s { border-color: var(--hero-line); color: var(--hero-fg); background: none; }
+.btn.btn-gr { padding: 16px 32px; font-size: 17px; }
 .hero .logo { justify-self: center; width: 100%; max-width: 340px; }
 .hero .logo img { width: 100%; display: block; }
 .logo-cap { margin: 14px auto 0; text-align: center; font-family: var(--mono); font-size: 12px; line-height: 1.7; letter-spacing: .06em; text-transform: uppercase; color: var(--hero-fg-2); }
@@ -294,8 +295,8 @@ footer .legal { margin-top: 36px; padding-top: 18px; border-top: 1px solid #1E35
 .hero .spec-full { padding-bottom: 14px; }
 .phead .spec-full { padding-bottom: 10px; }
 /* ---------- Inicio: secciones que se animan al aparecer ---------- */
-:root[data-tema="claro"] { --c1: #0E7C86; --c2: #D4891C; --c3: #B83A3A; }
-:root[data-tema="oscuro"] { --c1: #3FC7D1; --c2: #F2B55A; --c3: #EF7A7A; }
+:root[data-tema="claro"] { --c1: #0E7C86; --c2: #D4891C; --c3: #B83A3A; --c4: #4A6FA5; }
+:root[data-tema="oscuro"] { --c1: #3FC7D1; --c2: #F2B55A; --c3: #EF7A7A; --c4: #8FB0E3; }
 .hsec { padding: 80px 0; }
 .hsec.alt { background: var(--bg-alt); }
 h2.big { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; margin: 8px 0 30px; }
@@ -354,10 +355,16 @@ h2.big { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 800; letter-spacing: 
 .hsec.alt .illo-wrap { background: var(--bg); }
 .illo .link { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .7s var(--d); }
 .anim.in .illo .link { stroke-dashoffset: 0; }
-.illo .plasmid circle { fill: none; stroke: var(--fg-3); stroke-width: 2; }
-.illo .plasmid .seg { fill: none; stroke: var(--c1); stroke-width: 5; stroke-linecap: round; }
-.illo .plasmid .c2s { stroke: var(--c2); }
-.illo .plasmid text { font-family: var(--mono); font-size: 10px; fill: var(--fg-2); font-style: italic; }
+.illo .venn { opacity: 0; transform: scale(.85); transform-box: fill-box; transform-origin: center; transition: opacity .6s var(--d), transform .6s var(--d); }
+.anim.in .illo .venn { opacity: 1; transform: none; }
+.illo .venn circle { stroke-width: 1.8; fill-opacity: .13; }
+.illo .v1 { fill: var(--c1); stroke: var(--c1); } .illo .v2 { fill: var(--c2); stroke: var(--c2); } .illo .v3 { fill: var(--c4); stroke: var(--c4); } .illo .v4 { fill: var(--c3); stroke: var(--c3); }
+.illo .vico path, .illo .vico rect, .illo .vico ellipse, .illo .vico circle { fill: none; stroke: var(--fg); stroke-width: 1.6; stroke-linecap: round; }
+.illo .vico text { font-family: var(--mono); font-size: 10.5px; fill: var(--fg-2); }
+.illo .vcore { opacity: 0; transition: opacity .5s var(--d); }
+.anim.in .illo .vcore { opacity: 1; }
+.illo .vcore rect { fill: var(--card); stroke: var(--fg); stroke-width: 1.6; }
+.illo .vcore text { font-family: var(--mono); font-size: 11px; font-weight: 700; fill: var(--fg); }
 .illo .ico { opacity: 0; transition: opacity .5s var(--d); }
 .anim.in .illo .ico { opacity: 1; }
 .illo .ico .ring { fill: var(--card); stroke: var(--accent); stroke-width: 1.5; }

@@ -209,18 +209,20 @@
       '<text class="itag c1t" style="--d:1.4s" x="172" y="' + (y(160) + 4).toFixed(1) + '">' + t('pico de la enzima', 'enzyme peak') + '</text></svg>';
   }
   function illoOneHealth() {
-    var c = [150, 92], items = [
-      [52, 40, t('clínica', 'clinical'), '<rect x="-13" y="-12" width="26" height="24" rx="3"/><path d="M0 -6v12M-6 0h12"/>'],
-      [248, 40, t('animales', 'animals'), '<ellipse cx="0" cy="4" rx="8" ry="7"/><circle cx="-9" cy="-7" r="3.2"/><circle cx="-3" cy="-11" r="3.2"/><circle cx="4" cy="-11" r="3.2"/><circle cx="10" cy="-6" r="3.2"/>'],
-      [52, 146, t('alimentos', 'food'), '<circle cx="2" cy="0" r="11"/><path d="M-14 -11v22M-17 -11v7M-11 -11v7"/>'],
-      [248, 146, t('ambiente', 'environment'), '<path d="M0 -13C6 -4 10 1 10 5a10 10 0 0 1-20 0c0-4 4-9 10-18z"/>'],
+    // Diagrama de Venn: los cuatro ámbitos de Una Salud se superponen y en el centro queda la resistencia.
+    var items = [
+      [112, 64, 'v1', 92, 34, t('clínica', 'clinical'), '<rect x="-9" y="-8" width="18" height="16" rx="2"/><path d="M0 -4v8M-4 0h8"/>'],
+      [188, 64, 'v2', 208, 34, t('animales', 'animals'), '<ellipse cx="0" cy="3" rx="6" ry="5"/><circle cx="-7" cy="-5" r="2.3"/><circle cx="-2" cy="-8" r="2.3"/><circle cx="3" cy="-8" r="2.3"/><circle cx="7.5" cy="-4" r="2.3"/>'],
+      [112, 116, 'v3', 92, 132, t('alimentos', 'food'), '<circle cx="2" cy="0" r="8"/><path d="M-11 -8v16M-13 -8v5M-9 -8v5"/>'],
+      [188, 116, 'v4', 208, 132, t('ambiente', 'environment'), '<path d="M0 -10C4 -3 7 1 7 4a7 7 0 0 1-14 0c0-3 3-7 7-14z"/>'],
     ];
     var s = '<svg viewBox="0 0 300 180" class="illo" aria-hidden="true">';
-    items.forEach(function (it, i) { s += '<line class="link" style="--d:' + (0.4 + i * 0.15) + 's" pathLength="1" x1="' + c[0] + '" y1="' + c[1] + '" x2="' + it[0] + '" y2="' + it[1] + '"/>'; });
-    s += '<g class="plasmid" style="--d:.2s"><circle cx="150" cy="92" r="24"/><path class="seg" d="M150 68 A24 24 0 0 1 172 84"/><path class="seg c2s" d="M128 100 A24 24 0 0 1 134 76"/><text x="150" y="96" text-anchor="middle">mcr-1</text></g>';
+    items.forEach(function (it, i) { s += '<g class="venn" style="--d:' + (0.2 + i * 0.15) + 's"><circle class="' + it[2] + '" cx="' + it[0] + '" cy="' + it[1] + '" r="50"/></g>'; });
     items.forEach(function (it, i) {
-      s += '<g class="ico" style="--d:' + (0.8 + i * 0.15) + 's" transform="translate(' + it[0] + ' ' + it[1] + ')"><circle class="ring" r="22"/>' + it[3] + '<text y="38" text-anchor="middle">' + it[2] + '</text></g>';
+      s += '<g class="vico venn" style="--d:' + (0.5 + i * 0.15) + 's"><g transform="translate(' + it[3] + ' ' + it[4] + ')">' + it[6] + '</g><text x="' + it[3] + '" y="' + (it[4] + 22) + '" text-anchor="middle">' + it[5] + '</text></g>';
     });
+    var w = lang === 'es' ? 84 : 76;
+    s += '<g class="vcore" style="--d:1.2s"><rect x="' + (150 - w / 2) + '" y="80" width="' + w + '" height="20" rx="10"/><text x="150" y="94" text-anchor="middle">' + t('resistencia', 'resistance') + '</text></g>';
     return s + '</svg>';
   }
   function illoAnalysis() {
@@ -303,7 +305,7 @@
       '<div class="card finfig-card">' + finaleSvg() + '<button type="button" class="replay" id="fin-replay" hidden>↻ ' + t('Ver de nuevo', 'Play again') + '</button></div>' +
       '<div class="fin-text"><div class="k">EMIRA</div><h2 class="big">' + t('Analicemos tus espectros', 'Let’s analyse your spectra') + '</h2>' +
       '<p>' + t('Asesoramos a laboratorios clínicos y grupos de investigación en el procesamiento y el análisis de espectros MALDI-TOF, y recibimos propuestas de colaboración y de tesis.', 'We advise clinical laboratories and research groups on processing and analysing MALDI-TOF spectra, and welcome collaboration and thesis proposals.') + '</p>' +
-      '<div class="btns"><a class="btn p" href="#contact">' + t('Contacto', 'Contact') + ' →</a><a class="btn s" href="mailto:' + MT_CONTACT + '">' + MT_CONTACT + '</a></div></div></div></section>';
+      '<div class="btns"><a class="btn p btn-gr" href="#contact">' + t('Contacto', 'Contact') + ' →</a></div></div></div></section>';
   }
   function ease(x) { return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x); }
   function seg(p, a, b) { return ease((p - a) / (b - a)); }
@@ -413,8 +415,8 @@
     return '<div class="hero"><div class="wrap grid"><div>' +
       '<div class="tag"><b>IBaViM · FFyB · UBA</b></div>' +
       '<h1>' + t('MALDI-TOF para detectar, entender y vigilar <span>la resistencia.</span>', 'MALDI-TOF to detect, understand and track <span>resistance.</span>') + '</h1>' +
-      '<p class="lede">' + t('Detectamos mecanismos de resistencia antimicrobiana a partir del espectro MALDI-TOF de rutina, desarrollamos herramientas abiertas para leerlo y analizarlo, y asesoramos a laboratorios clínicos y grupos de investigación en el procesamiento y el análisis de sus espectros.',
-        'We detect antimicrobial-resistance mechanisms from the routine MALDI-TOF spectrum, develop open tools to read and analyse it, and advise clinical laboratories and research groups on processing and analysing their spectra.') + '</p>' +
+      '<p class="lede">' + t('Detectamos mecanismos de resistencia antimicrobiana a partir de espectros MALDI-TOF de bajo y alto peso, desarrollamos herramientas abiertas para leerlo y analizarlo, y asesoramos a laboratorios clínicos y grupos de investigación en el procesamiento y el análisis de sus espectros.',
+        'We detect antimicrobial-resistance mechanisms from low- and high-mass MALDI-TOF spectra, develop open tools to read and analyse it, and advise clinical laboratories and research groups on processing and analysing their spectra.') + '</p>' +
       (SOLO_INICIO
         ? '<div class="btns"><button type="button" class="btn p" data-scroll="sec-investigacion">' + t('Ver investigación', 'See research') + '</button><button type="button" class="btn s" data-scroll="sec-herramientas">' + t('Herramientas', 'Tools') + '</button><a class="btn s" href="#contact">' + t('Contacto', 'Contact') + '</a></div>'
         : '<div class="btns"><a class="btn p" href="#research">' + t('Ver investigación', 'See research') + '</a><a class="btn s" href="#tools">' + t('Herramientas', 'Tools') + '</a><a class="btn s" href="#contact">' + t('Contacto', 'Contact') + '</a></div>') +
