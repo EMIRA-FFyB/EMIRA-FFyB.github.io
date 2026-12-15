@@ -32,7 +32,7 @@
   // Mientras las demás secciones se revisan, solo se publican las de ABIERTAS: el menú muestra el resto en gris con «Próximamente».
   // En el servidor local (localhost) se ven todas, para revisarlas. Para publicarlas todas, poner SOLO_INICIO = false.
   var SOLO_INICIO = !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  var ABIERTAS = ['home', 'about', 'people', 'contact'];
+  var ABIERTAS = ['home', 'about', 'research', 'people', 'contact'];
   function abierta(id) { return !SOLO_INICIO || ABIERTAS.indexOf(id) >= 0; }
   function moreLink(id, text) { return abierta(id) ? '<a class="more" href="#' + id + '">' + text + ' →</a>' : ''; }
   function current() {
@@ -93,7 +93,7 @@
       var m = p[3] ? ' m' : '';
       s += '<line class="pk' + m + '" x1="' + px + '" y1="' + base + '" x2="' + px + '" y2="' + py + '" style="transition-delay:' + delay + '"/>';
       if (o.labels || o.dots) s += '<circle class="dot' + m + '" cx="' + px + '" cy="' + py + '" r="3.2" style="transition-delay:' + delay + '"/>';
-      if (o.labels && p[3]) s += '<text class="lbl" x="' + px + '" y="' + (py - 10) + '" text-anchor="middle">' + t('pico de interés', 'peak of interest') + '</text>';
+      if (o.labels && p[3]) s += '<text class="lbl" x="' + px + '" y="' + (py - 10) + '" text-anchor="middle">' + t('señal de interés', 'signal of interest') + '</text>';
     });
     return s + '</svg>';
   }
@@ -116,10 +116,12 @@
       '<img class="logo-oscuro ' + (cls || '') + '" src="assets/emira/emira-animado-oscuro.svg" alt="EMIRA">';
   }
   function linesRows() {
-    return '<div class="rows">' + MT_LINES.map(function (l, i) {
+    var illos = [illoDirect(), illoOneHealth(), illoAnalysis()];
+    return '<div class="rows lines-rows">' + MT_LINES.map(function (l, i) {
       var d = l[lang];
-      return '<article><div class="i">0' + (i + 1) + '</div><div><h3>' + esc(d.t) + '</h3><p>' + esc(d.d) + '</p></div>' +
-        '<div class="chips">' + d.tags.map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('') + '</div></article>';
+      return '<article class="anim in"><div class="i">0' + (i + 1) + '</div><div><h3>' + esc(d.t) + '</h3><p>' + esc(d.d) + '</p>' +
+        '<div class="chips left">' + d.tags.map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('') + '</div></div>' +
+        '<div class="illo-wrap">' + illos[i] + '</div></article>';
     }).join('') + '</div>';
   }
   function toolStatus(tool) {
@@ -144,7 +146,7 @@
   }
 
   // ---------- Inicio: secciones que se animan al aparecer (sin frenar el scroll) ----------
-  var MARK_COLORS = ['c1', 'c2', 'c3']; // colores de los picos de interés (definidos en el CSS por tema)
+  var MARK_COLORS = ['c1', 'c2', 'c3']; // colores de las señales de interés (definidos en el CSS por tema)
   function toolLogo(key) {
     var k = key;
     return '<img class="logo-claro" src="assets/herramientas/' + k + '/logo.svg" alt="">' +
@@ -180,23 +182,18 @@
       });
       return s + '</g>';
     }
-    return '<svg class="readfig" viewBox="0 0 600 330" role="img" aria-label="' + t('Espectro positivo con tres picos de interés y espectro negativo sin ellos', 'Positive spectrum with three peaks of interest and negative spectrum without them') + '">' +
-      panel(150, true, t('positivo · tiene los picos de interés', 'positive · has the peaks of interest'), 'pos') +
-      panel(318, false, t('negativo · no los tiene', 'negative · lacks them'), 'neg') + '</svg>' +
-      '<div class="marks-legend">' + MARK_COLORS.map(function (c, i) { return '<span class="' + c + '"><i></i>' + t('pico de interés ', 'peak of interest ') + (i + 1) + '</span>'; }).join('') + '</div>';
+    return '<svg class="readfig" viewBox="0 0 600 330" role="img" aria-label="' + t('Espectro positivo con tres señales de interés y espectro negativo sin ellas', 'Positive spectrum with three signals of interest and negative spectrum without them') + '">' +
+      panel(150, true, t('positivo · tiene las señales de interés', 'positive · has the signals of interest'), 'pos') +
+      panel(318, false, t('negativo · no las tiene', 'negative · lacks them'), 'neg') + '</svg>' +
+      '<div class="marks-legend">' + MARK_COLORS.map(function (c, i) { return '<span class="' + c + '"><i></i>' + t('señal de interés ', 'signal of interest ') + (i + 1) + '</span>'; }).join('') + '</div>';
   }
   function secRead() {
-    var steps = [
-      [t('El espectro', 'The spectrum'), t('De bajo peso, el perfil de proteínas que el laboratorio usa para identificar la especie; de alto peso, el rango donde se busca la proteína madura.', 'Low mass, the protein profile the lab uses to identify the species; high mass, the range where the mature protein is sought.')],
-      [t('Detección de picos', 'Peak detection'), t('Línea de base, suavizado y cada pico que supera el ruido.', 'Baseline, smoothing and every peak above the noise.')],
-      [t('Picos de interés', 'Peaks of interest'), t('Los asociados a un mecanismo: la proteína madura de la enzima o marcadores que la acompañan.', 'Those linked to a mechanism: the mature enzyme protein or markers that travel with it.')],
-      [t('Lectura del resultado', 'Reading the result'), t('Positivo si están, negativo si faltan; se confirma con el método de referencia.', 'Positive if present, negative if absent; confirmed with the reference method.')],
-    ];
     return '<section class="hsec anim"><div class="wrap">' +
       '<div class="k">' + t('Cómo leemos un espectro', 'How we read a spectrum') + '</div><h2 class="big">' + t('Del espectro al resultado', 'From spectrum to result') + '</h2>' +
-      '<div class="read-grid"><ol class="steps-c">' + steps.map(function (st, i) {
-        return '<li style="--d:' + (0.3 + i * 0.55) + 's"><span class="cn">' + (i + 1) + '</span><div><b>' + st[0] + '</b><p>' + st[1] + '</p></div></li>';
-      }).join('') + '</ol><div class="card figcard">' + readFigure() + '</div></div></div></section>';
+      '<div class="read-grid"><div class="read-text"><p>' + t('Detectamos las señales que superan el ruido y buscamos las que indican un mecanismo de resistencia, siempre frente a un control: si están, el aislamiento es positivo; si faltan, negativo.',
+        'We detect the signals that rise above the noise and look for those that indicate a resistance mechanism, always against a control: if they are there, the isolate is positive; if they are missing, negative.') + '</p>' +
+      moreLink('research', t('Ver el flujo completo', 'See the full workflow')) + '</div>' +
+      '<div class="card figcard">' + readFigure() + '</div></div></div></section>';
   }
 
   // Dibujos propios de cada línea de trabajo
@@ -206,7 +203,7 @@
     return '<svg viewBox="0 0 300 180" class="illo" aria-hidden="true"><line class="axis" x1="12" y1="150" x2="288" y2="150"/>' +
       '<path class="cv" pathLength="1" d="' + curvePath(y, 288, 1, 12) + '"/>' +
       '<line class="pkm c1" style="--d:1.1s" x1="160" y1="150" x2="160" y2="' + (y(160) - 4).toFixed(1) + '"/><circle class="dotm c1" style="--d:1.3s" cx="160" cy="' + (y(160) - 4).toFixed(1) + '" r="4.5"/>' +
-      '<text class="itag c1t" style="--d:1.4s" x="172" y="' + (y(160) + 4).toFixed(1) + '">' + t('pico de la enzima', 'enzyme peak') + '</text></svg>';
+      '<text class="itag c1t" style="--d:1.4s" x="172" y="' + (y(160) + 4).toFixed(1) + '">' + t('señal de la enzima', 'enzyme signal') + '</text></svg>';
   }
   function illoOneHealth() {
     // Diagrama de Venn: los cuatro ámbitos de Una Salud se superponen y en el centro queda la resistencia.
@@ -234,7 +231,7 @@
     for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) s += '<rect class="cell' + ((r + c) % 3 === 0 ? ' on' : '') + '" style="--d:' + (1 + (r * 4 + c) * 0.04).toFixed(2) + 's" x="' + (142 + c * 15) + '" y="' + (62 + r * 15) + '" width="12" height="12" rx="2"/>';
     s += '<path class="arrow" style="--d:1.6s" d="M206 92h16m-6 -5l6 5l-6 5"/>';
     s += '<g class="tree" style="--d:1.8s"><path d="M254 60v18M254 78l-18 22M254 78l18 22"/><circle cx="254" cy="56" r="6"/><circle class="leaf c1f" cx="236" cy="106" r="7"/><circle class="leaf c3f" cx="272" cy="106" r="7"/></g>';
-    s += '<text class="itag" x="62" y="152" text-anchor="middle">' + t('espectro', 'spectrum') + '</text><text class="itag" x="170" y="152" text-anchor="middle">' + t('picos', 'peaks') + '</text><text class="itag" x="254" y="152" text-anchor="middle">' + t('modelo', 'model') + '</text>';
+    s += '<text class="itag" x="62" y="152" text-anchor="middle">' + t('espectro', 'spectrum') + '</text><text class="itag" x="170" y="152" text-anchor="middle">' + t('señales', 'signals') + '</text><text class="itag" x="254" y="152" text-anchor="middle">' + t('modelo', 'model') + '</text>';
     return s + '</svg>';
   }
   function secResearch() {
@@ -243,8 +240,7 @@
       '<div class="k">' + t('Investigación', 'Research') + '</div><h2 class="big">' + t('Tres líneas de trabajo', 'Three research lines') + '</h2>' +
       '<div class="lines3">' + MT_LINES.map(function (l, i) {
         var d = l[lang];
-        return '<article class="card anim"><div class="illo-wrap">' + illos[i] + '</div><span class="cn sm">' + (i + 1) + '</span><h3>' + esc(d.t) + '</h3><p>' + esc(d.d) + '</p>' +
-          '<div class="chips left">' + d.tags.map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('') + '</div></article>';
+        return '<article class="card anim"><div class="illo-wrap big">' + illos[i] + '</div><h3>' + esc(d.t) + '</h3><p>' + esc(d.s) + '</p></article>';
       }).join('') + '</div>' + moreLink('research', t('Ver investigación', 'See research')) + '</div></section>';
   }
 
@@ -447,91 +443,188 @@
       (abierta('people') ? '<div class="btns" style="margin-top:20px"><a class="btn s" href="#people">' + t('Conocé al equipo', 'Meet the team') + ' →</a></div>' : '') + '</div></div></section>';
   };
 
+  // Dibujo interactivo: el mismo espectro en un aislamiento positivo o negativo.
+  // Señales de interés: positivo y negativo a la vez.
+  var HI_ENZ = 39854; // CMY-2 madura, peso teórico (Da)
+  function hiPx(mz) { return 14 + (mz - 17000) / 33000 * 272; }
+  function loPx(mz) { return 14 + (mz - 2000) / 18000 * 272; }
+  function fmtDa(v) { return Math.round(v).toLocaleString(lang === 'es' ? 'es-AR' : 'en-US') + ' Da'; }
+  function demoPanel(pk, mk, base, amp, label, c) {
+    function y(x) { var v = .02; pk.concat(mk ? [mk] : []).forEach(function (p) { var d = x - p[0]; v += p[1] * Math.exp(-d * d / (2 * p[2] * p[2])); }); return base - amp * v; }
+    var out = '<text class="sd-range" x="14" y="' + (base - amp - 4) + '">' + label + '</text><line class="axis" x1="10" y1="' + base + '" x2="290" y2="' + base + '"/>';
+    if (mk) {
+      var a = Math.round(mk[0] - 3 * mk[2]), b = Math.round(mk[0] + 3 * mk[2]), f = 'M' + a + ',' + base;
+      for (var x = a; x <= b; x++) f += ' L' + x + ',' + y(x).toFixed(1);
+      out += '<path class="sd-fill ' + c + '" d="' + f + ' L' + b + ',' + base + ' Z"/>';
+    }
+    out += '<path class="sd-cv" d="' + curvePath(y, 290, 1, 10) + '"/>';
+    pk.forEach(function (p) { out += '<circle class="sd-dot" cx="' + p[0].toFixed(1) + '" cy="' + (y(p[0]) - 5).toFixed(1) + '" r="2.4"/>'; });
+    if (mk) out += '<circle class="sd-dot mk ' + c + '" cx="' + mk[0].toFixed(1) + '" cy="' + (y(mk[0]) - 5).toFixed(1) + '" r="3.4"/>';
+    return { svg: out, top: mk ? y(mk[0]) : base };
+  }
+  function loDemo() {
+    var mk = [loPx(11109), .72, 2.6];
+    var pk = genPeaks(20, 282, 16, 31, 0.3).map(function (p) { return [p[0], p[1] * .8, 2.2]; }).filter(function (p) { return Math.abs(p[0] - mk[0]) > 8; });
+    var P = demoPanel(pk, mk, 96, 72, t('positivo', 'positive'), 'c1'), N = demoPanel(pk, null, 196, 72, t('negativo', 'negative'), 'c1');
+    var ticks = [5000, 10000, 15000, 20000].map(function (m) { return '<text class="sd-range" x="' + loPx(m) + '" y="212" text-anchor="middle">' + fmtDa(m).replace(' Da', '') + '</text>'; }).join('');
+    return '<svg viewBox="0 0 300 220" class="sigdemo-svg" aria-hidden="true">' + P.svg + N.svg + ticks +
+      '<text class="sd-lab c1 sd-yes" x="' + mk[0] + '" y="' + (P.top - 12).toFixed(1) + '" text-anchor="middle">' + t('biomarcador', 'biomarker') + '</text>' +
+      '<line class="sd-ghost c1" x1="' + mk[0] + '" y1="196" x2="' + mk[0] + '" y2="140"/></svg>';
+  }
+  function hiDemo() {
+    var pk = [[hiPx(21500), .32, 9], [hiPx(26000), .24, 11], [hiPx(31000), .4, 10], [hiPx(45500), .27, 12]], mk = [hiPx(HI_ENZ), .78, 7];
+    var P = demoPanel(pk, mk, 96, 72, t('positivo', 'positive'), 'c2'), N = demoPanel(pk, null, 196, 72, t('negativo', 'negative'), 'c2');
+    var ticks = [20000, 30000, 40000, 50000].map(function (m) { return '<text class="sd-range" x="' + hiPx(m) + '" y="212" text-anchor="middle">' + fmtDa(m).replace(' Da', '') + '</text>'; }).join('');
+    var x0 = hiPx(HI_ENZ).toFixed(1);
+    return '<svg viewBox="0 0 300 220" class="sigdemo-svg" aria-hidden="true">' + P.svg + N.svg + ticks +
+      '<line class="sd-theo" x1="' + x0 + '" y1="14" x2="' + x0 + '" y2="196"/>' +
+      '<text class="sd-lab c2 sd-yes" x="' + (mk[0] + 9) + '" y="' + (P.top + 2).toFixed(1) + '">CMY-2</text>' +
+      '<text class="sd-lab c2 sd-yes" x="' + (mk[0] + 9) + '" y="176">' + t('sin señal', 'no signal') + '</text></svg>';
+  }
+  function sigCards() {
+    return '<div class="sig-cards">' +
+      '<div class="sigdemo" data-done="0"><div class="sd-head"><b>' + t('Bajo peso · biomarcadores', 'Low mass · biomarkers') + '</b>' +
+      '<button type="button" class="sd-btn" data-detect>' + t('Detectar señales', 'Detect signals') + '</button></div>' + loDemo() +
+      '<p>' + t('Se detectan las señales de los dos espectros: las que aparecen solo en el positivo son biomarcadores asociados a la resistencia.', 'Signals are detected in both spectra: those that appear only in the positive are resistance-associated biomarkers.') + '</p></div>' +
+      '<div class="sigdemo" data-match="0"><div class="sd-head"><b>' + t('Alto peso · proteína madura', 'High mass · mature protein') + '</b>' +
+      '<button type="button" class="sd-btn" data-enz>' + t('Buscar CMY-2', 'Find CMY-2') + ' · ' + fmtDa(HI_ENZ) + '</button></div>' + hiDemo() +
+      '<p>' + t('Se busca una señal en el peso teórico de la enzima madura (CMY-2, ' + fmtDa(HI_ENZ) + '): si está en el positivo y falta en el negativo, esa señal es la enzima.', 'We look for a signal at the theoretical mass of the mature enzyme (CMY-2, ' + fmtDa(HI_ENZ) + '): if it is in the positive and missing from the negative, that signal is the enzyme.') + '</p></div>' +
+      '</div>';
+  }
   render.research = function () {
     var steps = [
-      t('Colonia, cultivo corto o hemocultivo positivo', 'Colony, short-term culture or positive blood culture'),
-      t('Extracción proteica y depósito en la placa', 'Protein extraction and spotting'),
-      t('Adquisición del espectro MALDI-TOF de rutina', 'Routine MALDI-TOF spectrum acquisition'),
-      t('Búsqueda del pico de la enzima o lectura con un clasificador', 'Search for the enzyme peak or reading with a classifier'),
+      [t('El espectro', 'The spectrum'), t('Se obtiene de una colonia, de un hemocultivo positivo o de un extracto de proteínas. En bajo peso es el perfil que identifica la especie; en alto peso, el rango donde aparece la proteína madura de la enzima.', 'It is obtained from a colony, a positive blood culture or a protein extract. In the low-mass range it is the profile that identifies the species; in the high-mass range, the range where the mature enzyme appears.')],
+      [t('Detección de señales', 'Signal detection'), t('Línea de base, suavizado y cada señal que supera el ruido.', 'Baseline, smoothing and every signal above the noise.')],
+      [t('Señales de interés', 'Signals of interest'), t('Las asociadas a un mecanismo, comparando un aislamiento positivo con uno negativo. En bajo peso, las señales que están solo en el positivo son biomarcadores; en alto peso, se busca la señal que coincide con el peso teórico de la enzima madura.', 'Those linked to a mechanism, comparing a positive isolate with a negative one. In the low-mass range, signals found only in the positive are biomarkers; in the high-mass range, we look for the signal that matches the theoretical mass of the mature enzyme.')],
+      [t('Lectura frente a controles', 'Reading against controls'), t('La señal tiene que estar en el control positivo y faltar en el control negativo. Si el aislamiento la tiene, es positivo; si no, negativo. El resultado se confirma con el método de referencia.', 'The signal must be present in the positive control and absent from the negative control. If the isolate has it, it is positive; if not, negative. The result is confirmed with the reference method.')],
+      [t('Automatización', 'Automation'), t('El procesamiento y la lectura se automatizan para que el resultado llegue al laboratorio sin pasos manuales.', 'Processing and reading are automated so that the result reaches the laboratory without manual steps.')],
     ];
     return pageHead(t('Investigación', 'Research'), t('Líneas de trabajo', 'Research lines'),
       t('Tres líneas sobre un mismo objeto: el espectro de masas como fuente de información sobre la resistencia.', 'Three lines on a single object: the mass spectrum as a source of information on resistance.')) +
       '<section><div class="wrap">' + linesRows() + '</div></section>' +
-      explorable() +
-      '<section><div class="wrap">' + shead(t('flujo de trabajo', 'workflow'), t('De la colonia al resultado', 'From colony to result')) +
-      '<div class="steps">' + steps.map(function (s, i) { return '<div><b>' + t('paso', 'step') + ' 0' + (i + 1) + '</b><span>' + s + '</span></div>'; }).join('') + '</div>' +
-      '<p class="note">' + t('Plataformas con las que trabajamos: Bruker MALDI Biotyper (espectros fid, leídos con pyMALDI) y VITEK MS de bioMérieux (mzML y listas de picos, ordenados con MALDI-TAG), en laboratorios clínicos colaboradores.',
-        'Platforms we work with: Bruker MALDI Biotyper (fid spectra, read with pyMALDI) and bioMérieux VITEK MS (mzML and peak lists, sorted with MALDI-TAG), at collaborating clinical laboratories.') + '</p>' +
-      '</div></section>';
+      '<section><div class="wrap">' + shead(t('cómo leemos un espectro', 'how we read a spectrum'), t('De la muestra al resultado', 'From sample to result')) +
+      '<ol class="flow">' + steps.map(function (st, i) {
+        return '<li class="flow-step"><span class="cn sm">' + (i + 1) + '</span><div><b>' + st[0] + '</b><span>' + st[1] + '</span>' +
+          (i === 2 ? sigCards() : '') +
+          '</div></li>';
+      }).join('') + '</ol>' +
+      '<div class="platforms"><span class="k">' + t('plataformas', 'platforms') + '</span><b>Bruker</b><span class="sep">·</span><b>bioMérieux</b></div>' +
+      '</div></section>' +
+      explorable();
   };
 
   // ---------- Explicación explorable: detección de picos ----------
   // Espectro simulado con picos conocidos; la detección sigue el criterio de MALDIquant/pyMALDI:
   // ruido = MAD de las intensidades, pico = máximo local que supera S/R × ruido.
-  var EX_TRUE = [[45, 9], [92, 3.2], [138, 14], [181, 5.5], [228, 2.4], [262, 11], [305, 4], [349, 7.5], [396, 2.8], [438, 16], [486, 6], [531, 3.6], [570, 8.5]];
+  // Dos espectros con los mismos picos de fondo; el positivo tiene además tres picos diferenciadores.
+  var EX_BASE = [[45, 9], [92, 3.2], [138, 14], [228, 2.4], [262, 11], [305, 4], [396, 2.8], [438, 16], [531, 3.6], [570, 8.5]];
+  var EX_DIFF = [[181, 5.5, 'c1'], [349, 7.5, 'c2'], [486, 6, 'c3']];
   function explorable() {
-    return '<section class="alt"><div class="wrap">' + shead(t('explorá', 'explore'), t('Probá la detección de picos', 'Try peak detection')) +
+    return '<section class="alt"><div class="wrap">' + shead(t('explorá', 'explore'), t('Probá la detección de señales', 'Try signal detection')) +
       '<div class="explore"><div class="controls">' +
-      '<p class="body">' + t('Un pico se cuenta como detectado si supera cierta cantidad de veces el ruido del espectro (relación señal/ruido, S/R). Mové los controles y mirá qué pasa:',
-        'A peak counts as detected when it exceeds the spectrum noise by a given factor (signal-to-noise ratio, S/N). Move the controls and see what happens:') + '</p>' +
+      '<p class="body">' + t('Una señal se cuenta como detectada si supera cierta cantidad de veces el ruido del espectro (relación señal/ruido, S/R). Arriba, un aislamiento positivo con tres señales diferenciadoras; abajo, uno negativo que no las tiene. Mové los controles y mirá cuándo la lectura es correcta:',
+        'A signal counts as detected when it exceeds the spectrum noise by a given factor (signal-to-noise ratio, S/N). Top, a positive isolate with three distinguishing signals; bottom, a negative one without them. Move the controls and see when the reading is right:') + '</p>' +
       '<label for="ex-snr">' + t('Umbral S/R', 'S/N threshold') + ' <output id="ex-snr-v">2.5</output></label><input id="ex-snr" type="range" min="1" max="10" step="0.5" value="2.5">' +
       '<label for="ex-noise">' + t('Ruido del espectro', 'Spectrum noise') + ' <output id="ex-noise-v">1.0</output></label><input id="ex-noise" type="range" min="0.4" max="3" step="0.1" value="1">' +
-      '<div class="ex-out" aria-live="polite"><div><b id="ex-ok">0</b><span>' + t('picos reales detectados', 'true peaks detected') + '</span></div>' +
-      '<div><b id="ex-fp">0</b><span>' + t('falsos (ruido)', 'false (noise)') + '</span></div>' +
-      '<div><b id="ex-miss">0</b><span>' + t('picos reales perdidos', 'true peaks missed') + '</span></div></div>' +
-      '<p class="hint">' + t('Espectro simulado con ' + EX_TRUE.length + ' picos reales. El ruido se estima con la MAD de las intensidades, como en MALDIquant y pyMALDI. Umbral bajo: aparecen picos falsos; umbral alto: se pierden los picos chicos.',
-        'Simulated spectrum with ' + EX_TRUE.length + ' true peaks. Noise is estimated with the MAD of the intensities, as in MALDIquant and pyMALDI. Low threshold: false peaks appear; high threshold: small peaks are lost.') + '</p>' +
-      '</div><div class="plot"><svg id="ex-plot" viewBox="0 0 600 280" role="img" aria-label="' + t('Espectro simulado con picos detectados', 'Simulated spectrum with detected peaks') + '"></svg>' +
-      '<div class="legend"><span class="lg ok">' + t('pico real detectado', 'true peak detected') + '</span><span class="lg fp">' + t('falso positivo', 'false positive') + '</span><span class="lg miss">' + t('pico real perdido', 'true peak missed') + '</span><span class="lg th">' + t('umbral', 'threshold') + '</span></div>' +
+      '<label class="chk"><input id="ex-smooth" type="checkbox" checked> ' + t('Suavizar el espectro', 'Smooth the spectrum') + '</label>' +
+      '<div class="ex-out" aria-live="polite"><div><b id="ex-ok">0</b><span>' + t('señales diferenciadoras detectadas', 'distinguishing signals detected') + '</span></div>' +
+      '<div><b id="ex-fp">0</b><span>' + t('señales falsas (ruido)', 'false signals (noise)') + '</span></div>' +
+      '<div><b id="ex-read">–</b><span>' + t('lectura', 'reading') + '</span></div></div>' +
+      '<p class="hint">' + t('Espectros simulados; el ruido se estima con la mediana de las desviaciones absolutas (MAD). Umbral bajo: el ruido aparece como señales, también en el negativo, y la lectura deja de ser confiable; umbral alto: se pierden las señales diferenciadoras chicas. El suavizado reduce el ruido y deja más clara cada señal.',
+        'Simulated spectra; noise is estimated with the median absolute deviation (MAD). Low threshold: noise shows up as signals, in the negative too, and the reading is no longer reliable; high threshold: small distinguishing signals are lost. Smoothing reduces the noise and makes each signal clearer.') + '</p>' +
+      '</div><div class="plot"><svg id="ex-plot" viewBox="0 0 600 410" role="img" aria-label="' + t('Espectros simulados positivo y negativo con señales detectadas', 'Simulated positive and negative spectra with detected signals') + '"></svg>' +
+      '<div class="legend"><span class="lg dpk">' + t('señal diferenciadora detectada', 'distinguishing signal detected') + '</span><span class="lg ok">' + t('otra señal detectada', 'other signal detected') + '</span><span class="lg fp">' + t('señal falsa', 'false signal') + '</span><span class="lg miss">' + t('señal diferenciadora perdida', 'distinguishing signal missed') + '</span><span class="lg th">' + t('umbral', 'threshold') + '</span></div>' +
       '</div></div></div></section>';
   }
   function initExplorable(main) {
     var svg = main.querySelector('#ex-plot');
     if (!svg) return;
-    var snrIn = main.querySelector('#ex-snr'), noiseIn = main.querySelector('#ex-noise');
-    var N = 600, r = rng(42), gauss = [];
-    for (var i = 0; i < N; i++) { var u = r() || 1e-9, v = r(); gauss.push(Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v)); }
-    function update() {
-      var snr = +snrIn.value, nz = +noiseIn.value, sig = [], x;
-      main.querySelector('#ex-snr-v').textContent = snr;
-      main.querySelector('#ex-noise-v').textContent = nz.toFixed(1);
-      for (x = 0; x < N; x++) {
+    var snrIn = main.querySelector('#ex-snr'), noiseIn = main.querySelector('#ex-noise'), smIn = main.querySelector('#ex-smooth');
+    var N = 600;
+    // Savitzky-Golay de 11 puntos y grado 2
+    var SG = [-36, 9, 44, 69, 84, 89, 84, 69, 44, 9, -36];
+    function smooth(sig) {
+      return sig.map(function (_, x) {
+        var acc = 0;
+        for (var k = -5; k <= 5; k++) acc += SG[k + 5] * sig[Math.min(N - 1, Math.max(0, x + k))];
+        return acc / 429;
+      });
+    }
+    function noiseVec(seed) {
+      var r = rng(seed), g = [];
+      for (var i = 0; i < N; i++) { var u = r() || 1e-9, v = r(); g.push(Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v)); }
+      return g;
+    }
+    var gPos = noiseVec(42), gNeg = noiseVec(7);
+    function build(peaks, g, nz) {
+      var sig = [];
+      for (var x = 0; x < N; x++) {
         var v = 0;
-        EX_TRUE.forEach(function (p) { var d = x - p[0]; v += p[1] * Math.exp(-(d * d) / (2 * 4.5 * 4.5)); });
-        sig.push(v + gauss[x] * nz * 0.9);
+        peaks.forEach(function (p) { var d = x - p[0]; v += p[1] * Math.exp(-(d * d) / (2 * 4.5 * 4.5)); });
+        sig.push(v + g[x] * nz * 0.9);
       }
+      return smIn.checked ? smooth(sig) : sig;
+    }
+    function detect(sig, snr) {
       var sorted = sig.slice().sort(function (a, b) { return a - b; }), med = sorted[N >> 1];
       var dev = sig.map(function (v) { return Math.abs(v - med); }).sort(function (a, b) { return a - b; });
-      var noise = 1.4826 * dev[N >> 1], thr = med + snr * noise, hw = 6;
-      var found = [];
-      for (x = hw; x < N - hw; x++) {
+      var thr = med + snr * 1.4826 * dev[N >> 1], hw = 6, found = [];
+      for (var x = hw; x < N - hw; x++) {
         if (sig[x] <= thr) continue;
         var isMax = true;
         for (var k = x - hw; k <= x + hw; k++) if (sig[k] > sig[x]) { isMax = false; break; }
         if (isMax) found.push(x);
       }
-      var ok = 0, fp = 0, hit = EX_TRUE.map(function () { return false; });
-      found.forEach(function (fx) {
-        var j = EX_TRUE.findIndex(function (p) { return Math.abs(p[0] - fx) <= 5; });
-        if (j >= 0 && !hit[j]) { hit[j] = true; ok++; } else fp++;
+      return { med: med, thr: thr, found: found };
+    }
+    function near(list, x) { return list.findIndex(function (p) { return Math.abs(p[0] - x) <= 5; }); }
+    function panel(sig, det, top, base, label, positive, st, paint) {
+      var sy = function (v) { return base - Math.max(-1.5, Math.min(v, 18)) * (base - top) / 18; };
+      var out = '<text class="ex-lab" x="6" y="' + (top + 4) + '">' + label + '</text>' +
+        '<line class="ex-base" x1="0" y1="' + sy(det.med).toFixed(1) + '" x2="600" y2="' + sy(det.med).toFixed(1) + '"/>' +
+        '<line class="ex-th" x1="0" y1="' + sy(det.thr).toFixed(1) + '" x2="600" y2="' + sy(det.thr).toFixed(1) + '"/>';
+      var fills = '', marks = '';
+      det.found.forEach(function (fx) {
+        var j = near(EX_DIFF, fx);
+        if (positive && j >= 0 && !st.hit[j] && paint) {
+          st.hit[j] = true;
+          var c = EX_DIFF[j][2], a = Math.max(0, fx - 13), b = Math.min(N - 1, fx + 13), pts = [];
+          for (var x = a; x <= b; x++) pts.push(x + ',' + sy(Math.max(sig[x], det.med)).toFixed(1));
+          fills += '<path class="ex-fill ' + c + '" d="M' + a + ',' + sy(det.med).toFixed(1) + ' L' + pts.join(' L') + ' L' + b + ',' + sy(det.med).toFixed(1) + ' Z"/>';
+          marks += '<line class="ex-dpk ' + c + '" x1="' + fx + '" y1="' + base + '" x2="' + fx + '" y2="' + (sy(sig[fx]) - 4).toFixed(1) + '"/>';
+        } else if (near(EX_BASE, fx) >= 0) {
+          marks += '<line class="ex-ok" x1="' + fx + '" y1="' + base + '" x2="' + fx + '" y2="' + (sy(sig[fx]) - 4).toFixed(1) + '"/>';
+        } else {
+          st.fp++;
+          if (!positive && j >= 0) st.negDiff = true;
+          marks += '<line class="ex-fp" x1="' + fx + '" y1="' + base + '" x2="' + fx + '" y2="' + (sy(sig[fx]) - 4).toFixed(1) + '"/>';
+        }
       });
-      var top = 18, base = 250, ymax = 18, sy = function (v) { return base - Math.max(-1.5, Math.min(v, ymax)) * (base - top) / ymax; };
+      if (positive && paint) EX_DIFF.forEach(function (p, j) { if (!st.hit[j]) marks += '<path class="ex-miss ' + p[2] + '" d="M' + (p[0] - 5) + ',' + (base + 13) + ' L' + p[0] + ',' + (base + 4) + ' L' + (p[0] + 5) + ',' + (base + 13) + ' Z"/>'; });
+      else EX_DIFF.forEach(function (p) { marks += '<line class="ex-ghost ' + p[2] + '" x1="' + p[0] + '" y1="' + base + '" x2="' + p[0] + '" y2="' + (top + 30) + '"/>'; });
       var d = 'M' + sig.map(function (v, xx) { return xx + ',' + sy(v).toFixed(1); }).join(' L');
-      var out = '<line class="ex-base" x1="0" y1="' + sy(med) + '" x2="600" y2="' + sy(med) + '"/>' +
-        '<line class="ex-th" x1="0" y1="' + sy(thr).toFixed(1) + '" x2="600" y2="' + sy(thr).toFixed(1) + '"/>' +
-        '<path class="ex-sig" d="' + d + '"/>';
-      found.forEach(function (fx) {
-        var real = EX_TRUE.some(function (p) { return Math.abs(p[0] - fx) <= 5; });
-        out += '<line class="' + (real ? 'ex-ok' : 'ex-fp') + '" x1="' + fx + '" y1="' + base + '" x2="' + fx + '" y2="' + (sy(sig[fx]) - 4).toFixed(1) + '"/>';
-      });
-      EX_TRUE.forEach(function (p, j) { if (!hit[j]) out += '<path class="ex-miss" d="M' + (p[0] - 5) + ',' + (base + 14) + ' L' + p[0] + ',' + (base + 5) + ' L' + (p[0] + 5) + ',' + (base + 14) + ' Z"/>'; });
-      svg.innerHTML = out;
-      main.querySelector('#ex-ok').textContent = ok + ' / ' + EX_TRUE.length;
-      main.querySelector('#ex-fp').textContent = fp;
-      main.querySelector('#ex-miss').textContent = EX_TRUE.length - ok;
+      return out + fills + '<path class="ex-sig" d="' + d + '"/>' + marks;
+    }
+    function update() {
+      var snr = +snrIn.value, nz = +noiseIn.value;
+      main.querySelector('#ex-snr-v').textContent = snr;
+      main.querySelector('#ex-noise-v').textContent = nz.toFixed(1);
+      var pos = build(EX_BASE.concat(EX_DIFF), gPos, nz), neg = build(EX_BASE, gNeg, nz);
+      var dPos = detect(pos, snr), dNeg = detect(neg, snr);
+      // Primero se cuenta; si aparece cualquier señal falsa la lectura es confusa y no se pinta nada.
+      var probe = { hit: EX_DIFF.map(function () { return false; }), fp: 0, negDiff: false };
+      panel(pos, dPos, 14, 182, '', true, probe, true); panel(neg, dNeg, 222, 390, '', false, probe, true);
+      var confusa = probe.fp > 0, ok = probe.hit.filter(Boolean).length;
+      var st = { hit: EX_DIFF.map(function () { return false; }), fp: 0, negDiff: false };
+      svg.innerHTML = panel(pos, dPos, 14, 182, t('positivo', 'positive'), true, st, !confusa) +
+        panel(neg, dNeg, 222, 390, t('negativo', 'negative'), false, st, !confusa);
+      main.querySelector('#ex-ok').textContent = (confusa ? 0 : ok) + ' / ' + EX_DIFF.length;
+      main.querySelector('#ex-fp').textContent = probe.fp;
+      main.querySelector('#ex-read').textContent = confusa ? t('confusa', 'confused') : ok === EX_DIFF.length ? t('correcta', 'correct') : t('incompleta', 'incomplete');
     }
     snrIn.addEventListener('input', update);
     noiseIn.addEventListener('input', update);
+    smIn.addEventListener('change', update);
     update();
   }
 
@@ -797,6 +890,20 @@
 
   // Botones del inicio que bajan a una sección
   document.getElementById('main').addEventListener('click', function (e) {
+    var det = e.target.closest('[data-detect]');
+    if (det) {
+      var card = det.closest('.sigdemo'), on = card.dataset.done !== '1';
+      card.dataset.done = on ? '1' : '0';
+      det.textContent = on ? t('Reiniciar', 'Reset') : t('Detectar señales', 'Detect signals');
+      return;
+    }
+    var enz = e.target.closest('[data-enz]');
+    if (enz) {
+      var c2 = enz.closest('.sigdemo'), m = c2.dataset.match !== '1';
+      c2.dataset.match = m ? '1' : '0';
+      enz.textContent = m ? t('Reiniciar', 'Reset') : t('Buscar CMY-2', 'Find CMY-2') + ' · ' + fmtDa(HI_ENZ);
+      return;
+    }
     var b = e.target.closest('[data-scroll]');
     if (!b) return;
     var el = document.getElementById(b.dataset.scroll);
