@@ -65,11 +65,11 @@ const MT_PEOPLE = [
   {
     key: 'gutkind',
     name: 'Gabriel Gutkind, PhD',
-    title: { es: 'Colaborador', en: 'Collaborator' },
+    title: { es: 'Integrante', en: 'Member' },
     affil: { es: 'IBaViM, FFyB–UBA · CONICET', en: 'IBaViM, FFyB–UBA · CONICET' },
     focus: { es: 'Línea de investigación: «Detección rápida de resistencias antimicrobianas mediante espectrometría de masas MALDI-TOF»', en: 'Research line: “Rapid detection of antimicrobial resistance by MALDI-TOF mass spectrometry”' },
     initials: 'GG',
-    role: 'collab',
+    role: 'member',
   },
   {
     key: 'agustina',
