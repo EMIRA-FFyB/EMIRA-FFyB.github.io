@@ -812,6 +812,22 @@
           '</div></article>';
       }).join('') + '</div>' +
       '<p class="note">' + t('Son herramientas de investigación: ninguna reemplaza los métodos de referencia.', 'These are research tools: none replaces reference methods.') + '</p>' +
+      // Buzón de sugerencias (abre el correo) y colaboración voluntaria por Cafecito
+      '<div class="apoyo">' +
+      '<div class="box"><h3>' + t('Buzón de sugerencias', 'Suggestion box') + '</h3>' +
+      '<p>' + t('¿Encontraste un error o se te ocurre una mejora para alguna herramienta? Contanos.', 'Found a bug or have an idea to improve one of the tools? Let us know.') + '</p>' +
+      '<form id="form-sugerencia">' +
+      '<div><label for="s-tool">' + t('Herramienta', 'Tool') + '</label><select id="s-tool" name="tool">' +
+      MT_TOOLS.map(function (x) { return '<option>' + esc(x.name) + '</option>'; }).join('') + '<option>' + t('Otra / general', 'Other / general') + '</option></select></div>' +
+      '<div><label for="s-msg">' + t('Sugerencia', 'Suggestion') + '</label><textarea id="s-msg" name="message" required></textarea></div>' +
+      '<div><label for="s-name">' + t('Nombre e institución (opcional)', 'Name and institution (optional)') + '</label><input id="s-name" name="name"></div>' +
+      '<button class="btn p" type="submit">' + t('Enviar sugerencia', 'Send suggestion') + '</button>' +
+      '<p class="hint">' + t('Se abre en tu programa de correo, dirigido a ' + MT_CONTACT + '.', 'It opens in your email program, addressed to ' + MT_CONTACT + '.') + '</p>' +
+      '</form></div>' +
+      '<div class="box cafecito"><h3>' + t('Apoyá las herramientas', 'Support the tools') + '</h3>' +
+      '<p>' + t('Las herramientas son gratuitas y de uso libre. Si te resultan útiles, podés colaborar con su mejora y actualización invitándonos un cafecito. Es una colaboración voluntaria.', 'The tools are free to use. If you find them useful, you can support their improvement and updates by buying us a coffee. Contributions are entirely voluntary.') + '</p>' +
+      '<a class="btn p" href="https://cafecito.app/equipomaldiffyb" target="_blank" rel="noopener">☕ ' + t('Invitanos un cafecito', 'Buy us a coffee') + '</a>' +
+      '</div></div>' +
       '</div></section>';
   };
 
@@ -1008,6 +1024,14 @@
   });
   // Formulario de contacto
   document.getElementById('main').addEventListener('submit', function (e) {
+    if (e.target.id === 'form-sugerencia') {
+      e.preventDefault();
+      var g = new FormData(e.target);
+      var asunto = '[EMIRA] Sugerencia — ' + g.get('tool');
+      var cuerpo = g.get('message') + (g.get('name') ? '\n\n' + g.get('name') : '');
+      location.href = 'mailto:' + MT_CONTACT + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+      return;
+    }
     if (e.target.id !== 'form-contacto') return;
     e.preventDefault();
     var f = new FormData(e.target);

@@ -600,6 +600,12 @@ const MT_AWARDS = [
 
 const MT_NEWS = [
   {
+    date: '2026-12-18',
+    es: { t: 'MALDI-ONE y MALDI-ONE web, abiertas y de uso libre', d: 'Las dos herramientas ya son de acceso abierto y uso público. MALDI-ONE web se usa directamente en el navegador, sin instalar nada, y MALDI-ONE (escritorio) se descarga para macOS y Windows desde la sección Herramientas: es gratuita y se activa con un código que se pide a equipomaldiffyb@gmail.com. El código fuente de ambas está publicado con licencia Apache 2.0.' },
+    en: { t: 'MALDI-ONE and MALDI-ONE web, open and free to use', d: 'Both tools are now open access and free for public use. MALDI-ONE web runs directly in the browser with nothing to install, and MALDI-ONE (desktop) can be downloaded for macOS and Windows from the Tools section: it is free and is activated with a code requested from equipomaldiffyb@gmail.com. The source code of both is published under the Apache 2.0 license.' },
+    tag: 'Software',
+  },
+  {
     date: '2026-11-29',
     es: { t: 'MALDI-ONE y MALDI-ONE web, en Zenodo', d: 'Se publicó la versión 1.0-beta de ambas herramientas, con DOI 10.5281/zenodo.24650852 (escritorio) y 10.5281/zenodo.24651427 (navegador).' },
     en: { t: 'MALDI-ONE and MALDI-ONE web on Zenodo', d: 'Version 1.0-beta of both tools was released, with DOIs 10.5281/zenodo.24650852 (desktop) and 10.5281/zenodo.24651427 (browser).' },
