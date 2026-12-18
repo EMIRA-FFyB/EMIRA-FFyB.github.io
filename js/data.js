@@ -333,7 +333,6 @@ const MT_TOOLS = [
     license: 'Apache 2.0',
     links: [
       { label: { es: 'Abrir', en: 'Open' }, href: 'https://emira.ffyb.uba.ar/MALDI-ONE-web/' },
-      { label: { es: 'Código', en: 'Code' }, href: 'https://github.com/EMIRA-FFyB/MALDI-ONE-web' },
     ],
   },
   {
