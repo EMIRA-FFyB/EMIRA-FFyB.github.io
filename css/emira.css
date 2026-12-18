@@ -209,7 +209,9 @@ p.body { color: var(--fg-2); max-width: 46em; }
 .pubs .au { font-size: 13px; color: var(--fg-2); margin-top: 6px; }
 .pubs .j { font-size: 13px; color: var(--fg-3); margin-top: 4px; }
 .pubs .j i { font-style: italic; }
-.pubs .d { font-family: var(--mono); font-size: 12px; white-space: nowrap; padding-top: 3px; }
+.pubs .d { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg-2); font-family: var(--sans); font-size: 13px; font-weight: 600; white-space: nowrap; transition: border-color .15s, color .15s, transform .15s; }
+.pubs .d:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.pubs .d svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
 .filters button { font-family: var(--mono); font-size: 12px; padding: 6px 13px; border-radius: 99px; border: 1px solid var(--line); background: var(--chip); color: var(--fg-2); cursor: pointer; }
 .filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--hero-btn-fg); }

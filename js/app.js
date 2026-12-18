@@ -160,7 +160,7 @@
     return '<article><div class="y">' + p.year + '</div><div><h3>' + esc(p.title) + '</h3>' +
       (full ? '<div class="au">' + esc(p.authors) + '</div>' : '') +
       '<div class="j"><i>' + esc(p.journal) + '</i>' + (full ? ' · doi:' + esc(p.doi) : '') + '</div></div>' +
-      '<a class="d" href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener">DOI ↗</a></article>';
+      '<div><a class="d" href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg>DOI</a></div></article>';
   }
   function award() {
     var ev = MT_EVENTS.filter(function (e) { return e.items.some(function (i) { return i.award; }); })[0];
