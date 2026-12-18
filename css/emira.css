@@ -577,6 +577,7 @@ h2.big { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 800; letter-spacing: 
 /* Párrafos justificados */
 main p, .person p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .hero p, .hint, .ex-out span, .sigdemo p { text-align: left; hyphens: manual; }
+.hero .logo-cap { text-align: center; }
 @media (max-width: 820px) {
   .hero p { text-align: center; }
   .news article { grid-template-columns: 80px 1fr; }
