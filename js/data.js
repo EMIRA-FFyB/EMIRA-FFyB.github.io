@@ -285,8 +285,8 @@ const MT_TOOLS = [
     key: 'maldi-one',
     name: 'MALDI-ONE',
     icon: 'monitor',
-    version: 'v1.0-beta · 2026',
-    es: { kind: 'Aplicación de escritorio (macOS y Windows)', d: 'Programa para abrir, revisar, preprocesar y analizar en un mismo lugar espectros MALDI-TOF de distintos equipos, sin programar.', access: 'Acceso por solicitud en Zenodo',
+    version: 'v1.0-beta.1 · 2026',
+    es: { kind: 'Aplicación de escritorio (macOS y Windows) · licencia Apache 2.0', d: 'Programa para abrir, revisar, preprocesar y analizar en un mismo lugar espectros MALDI-TOF de distintos equipos, sin programar. Es gratuito: la primera vez que se abre muestra un código del equipo; enviálo a equipomaldiffyb@gmail.com y te mandamos la licencia.', access: 'Abierta',
       does: [
         'Abrir carpetas fid de Bruker, mzML, mzXML, XML de Bruker y listas de señales TXT o CSV.',
         'Preprocesamiento: suavizado, corrección de línea de base, normalización, detección y alineamiento de señales.',
@@ -296,7 +296,7 @@ const MT_TOOLS = [
         'Análisis avanzado multivariado: ordenación (PCA, PCoA, NMDS, PLS-DA, t-SNE, UMAP), distancias entre espectros (Bray-Curtis, Jaccard, coseno), mapas de calor, dendrogramas, PERMANOVA y ANOSIM.',
         'Machine learning: entrenar y validar modelos (Random Forest, LASSO, XGBoost, SVM) con validación cruzada y curvas ROC, ver qué señales pesan en cada modelo (SHAP), detectar espectros atípicos y buscar biomarcadores entre grupos.'
       ] },
-    en: { kind: 'Desktop application (macOS and Windows)', d: 'Software to open, inspect, preprocess and analyse MALDI-TOF spectra from different instruments in one place, with no coding.', access: 'Access on request via Zenodo',
+    en: { kind: 'Desktop application (macOS and Windows) · Apache 2.0 license', d: 'Software to open, inspect, preprocess and analyse MALDI-TOF spectra from different instruments in one place, with no coding. It is free: on first launch it shows a machine code; send it to equipomaldiffyb@gmail.com and we will send you the license.', access: 'Open',
       does: [
         'Open Bruker fid folders, mzML, mzXML, Bruker XML and TXT or CSV signal lists.',
         'Preprocessing: smoothing, baseline correction, normalization, signal detection and alignment.',
@@ -308,12 +308,17 @@ const MT_TOOLS = [
       ] },
     authors: 'Martínez JA, Figueroa-Espinosa R, Barraza L, Di Conza JA.',
     doi: '10.5281/zenodo.24650852',
+    license: 'Apache 2.0',
+    links: [
+      { label: { es: 'Descargar para macOS', en: 'Download for macOS' }, href: 'https://github.com/EMIRA-FFyB/MALDI-ONE/releases/latest/download/MALDI-ONE-macOS.dmg' },
+      { label: { es: 'Descargar para Windows', en: 'Download for Windows' }, href: 'https://github.com/EMIRA-FFyB/MALDI-ONE/releases/latest/download/MALDI-ONE-Windows-Setup.exe' },
+    ],
   },
   {
     key: 'maldi-one-web',
     name: 'MALDI-ONE web',
     icon: 'globe',
-    version: 'v1.0-beta · 2026',
+    version: 'v1.0-beta.1 · 2026',
     es: { kind: 'Página web · licencia Apache 2.0', d: 'Las funciones principales de MALDI-ONE en el navegador, sin instalar nada. Los espectros se procesan en la computadora del usuario y no se suben a ningún servidor.', access: 'Abierta',
       does: [
         'Abrir carpetas fid de Bruker, mzML, mzXML, XML de Bruker y listas de señales TXT o CSV.',
