@@ -314,14 +314,14 @@ const MT_TOOLS = [
     name: 'MALDI-ONE web',
     icon: 'globe',
     version: 'v1.0-beta · 2026',
-    es: { kind: 'Versión para el navegador', d: 'Las funciones principales de MALDI-ONE en el navegador, sin instalar nada. Los espectros se procesan en la computadora del usuario y no se suben a ningún servidor.', access: 'Acceso por solicitud en Zenodo',
+    es: { kind: 'Página web · licencia Apache 2.0', d: 'Las funciones principales de MALDI-ONE en el navegador, sin instalar nada. Los espectros se procesan en la computadora del usuario y no se suben a ningún servidor.', access: 'Abierta',
       does: [
         'Abrir carpetas fid de Bruker, mzML, mzXML, XML de Bruker y listas de señales TXT o CSV.',
         'Preprocesar con pyMALDI y detectar señales, con etiquetas y una tabla donde se pueden agregar señales a mano.',
         'Revisar la calidad de los espectros, ver señales biomarcadoras y etiquetar muestras.',
         'Exportar los espectros a MicrobeNet.'
       ] },
-    en: { kind: 'Browser version', d: 'The core features of MALDI-ONE in the browser, with nothing to install. Spectra are processed on the user’s computer and never uploaded to a server.', access: 'Access on request via Zenodo',
+    en: { kind: 'Web page · Apache 2.0 license', d: 'The core features of MALDI-ONE in the browser, with nothing to install. Spectra are processed on the user’s computer and never uploaded to a server.', access: 'Open',
       does: [
         'Open Bruker fid folders, mzML, mzXML, Bruker XML and TXT or CSV signal lists.',
         'Preprocess with pyMALDI and detect signals, with labels and a table where signals can be added by hand.',
@@ -330,6 +330,11 @@ const MT_TOOLS = [
       ] },
     authors: 'Martínez JA, Figueroa-Espinosa R, Barraza L, Di Conza JA.',
     doi: '10.5281/zenodo.24651427',
+    license: 'Apache 2.0',
+    links: [
+      { label: { es: 'Abrir', en: 'Open' }, href: 'https://emira.ffyb.uba.ar/MALDI-ONE-web/' },
+      { label: { es: 'Código', en: 'Code' }, href: 'https://github.com/EMIRA-FFyB/MALDI-ONE-web' },
+    ],
   },
   {
     key: 'maldi-tag',
@@ -352,6 +357,7 @@ const MT_TOOLS = [
       ] },
     authors: 'Martínez JA, Figueroa-Espinosa R, Nuske E, Barraza L, Rago L, Di Conza JA.',
     doi: '10.5281/zenodo.23770115',
+    license: 'MIT',
     links: [
       { label: { es: 'Abrir', en: 'Open' }, href: 'https://emira.ffyb.uba.ar/MALDI-TAG/' },
     ],
@@ -377,6 +383,7 @@ const MT_TOOLS = [
       ] },
     authors: 'Martínez JA, Figueroa-Espinosa R, Barraza L, Di Conza JA.',
     doi: '10.5281/zenodo.23349846',
+    license: 'MIT',
   },
   {
     key: 'maldi-arc',

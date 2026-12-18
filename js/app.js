@@ -152,7 +152,7 @@
   function toolStatus(tool) {
     if (!tool.doi) return '<span class="st r">' + esc(tool[lang].access) + '</span>';
     var open = tool[lang].access === 'Abierta' || tool[lang].access === 'Open';
-    return open ? '<span class="st">' + t('abierta · MIT', 'open · MIT') + '</span>'
+    return open ? '<span class="st">' + t('abierta', 'open') + ' · ' + esc(tool.license || 'MIT') + '</span>'
       : '<span class="st r">' + t('acceso por solicitud', 'access on request') + '</span>';
   }
   var TAGS_EN = { 'MALDI-TOF': 'MALDI-TOF', 'Carbapenemasas': 'Carbapenemases', 'β-lactamasas': 'β-lactamases', 'Colistina': 'Colistin', 'Epidemiología': 'Epidemiology' };
