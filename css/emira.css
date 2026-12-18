@@ -160,6 +160,8 @@ p.body { color: var(--fg-2); max-width: 46em; }
 .tool .tlinks { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
 .tool .foot a.tbtn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; background: var(--accent); color: var(--bg); font-family: var(--sans); font-size: 14px; font-weight: 600; transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
 .tool .foot a.tbtn:hover { text-decoration: none; filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(14, 124, 134, .28); }
+.tool .foot .tbtn.tsoon { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; border: 1px dashed var(--accent); color: var(--accent); font-family: var(--sans); font-size: 14px; font-weight: 600; cursor: default; }
+.tool .foot .tbtn.tsoon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tool .foot a.tbtn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* Barra de novedades de la portada */
 .ticker { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 36px; }

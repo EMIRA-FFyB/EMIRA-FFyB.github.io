@@ -811,6 +811,7 @@
             var ico = dl ? '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/>' : '<path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/>';
             return '<a class="tbtn" href="' + esc(l.href) + '"' + (dl ? '' : ' target="_blank" rel="noopener"') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + ico + '</svg>' + esc(l.label[lang]) + '</a>';
           }).join('') + '</div>' : '') +
+          (x.soon ? '<div class="tlinks"><span class="tbtn tsoon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>' + t('Próximamente', 'Coming soon') + '</span></div>' : '') +
           '</div></article>';
       }).join('') + '</div>' +
       '<p class="note">' + t('Son herramientas de investigación: ninguna reemplaza los métodos de referencia.', 'These are research tools: none replaces reference methods.') + '</p>' +
