@@ -212,6 +212,49 @@
       panel(318, false, t('negativo · no las tiene', 'negative · lacks them'), 'neg') + '</svg>' +
       '<div class="marks-legend">' + MARK_COLORS.map(function (c, i) { return '<span class="' + c + '"><i></i>' + t('señal de interés ', 'signal of interest ') + (i + 1) + '</span>'; }).join('') + '</div>';
   }
+  // Barra de novedades de la portada: pasan solas cada 6 s; se detiene con el puntero o el foco y se pueden pasar con ‹ ›.
+  function fmtFecha(iso) {
+    var d = new Date(iso + 'T12:00:00');
+    if (lang === 'en') return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+    return d.getDate() + ' ' + d.toLocaleDateString('es-AR', { month: 'short' }).replace('.', '') + ' ' + d.getFullYear();
+  }
+  function secTicker() {
+    if (!MT_NEWS.length) return '';
+    return '<div class="ticker"><div class="wrap">' +
+      '<a class="tk-k" href="' + go('news') + '">' + t('Novedades', 'News') + '</a>' +
+      '<div class="tk-view">' + MT_NEWS.map(function (n, i) {
+        return '<a class="tk-item' + (i ? '' : ' on') + '" href="' + go('news') + '"' + (i ? ' aria-hidden="true" tabindex="-1"' : '') + '>' +
+          '<span class="chip">' + esc(lang === 'en' ? NEWS_TAG_EN[n.tag] || n.tag : n.tag) + '</span>' +
+          '<span class="tk-d">' + esc(fmtFecha(n.date)) + '</span><span class="tk-t">' + esc(n[lang].t) + '</span></a>';
+      }).join('') + '</div>' +
+      '<div class="tk-nav"><span class="tk-n">1/' + MT_NEWS.length + '</span>' +
+      '<button type="button" class="tk-b" data-tk="-1" aria-label="' + t('Novedad anterior', 'Previous news') + '">‹</button>' +
+      '<button type="button" class="tk-b" data-tk="1" aria-label="' + t('Novedad siguiente', 'Next news') + '">›</button></div>' +
+      '</div></div>';
+  }
+  var tkTimer = null;
+  function initTicker(main) {
+    clearInterval(tkTimer);
+    var tk = main.querySelector('.ticker');
+    if (!tk) return;
+    var items = tk.querySelectorAll('.tk-item'), n = items.length, i = 0, paused = false;
+    function show(k) {
+      items[i].classList.remove('on'); items[i].setAttribute('aria-hidden', 'true'); items[i].tabIndex = -1;
+      i = (k + n) % n;
+      items[i].classList.add('on'); items[i].removeAttribute('aria-hidden'); items[i].removeAttribute('tabindex');
+      tk.querySelector('.tk-n').textContent = (i + 1) + '/' + n;
+    }
+    function start() { clearInterval(tkTimer); if (n > 1) tkTimer = setInterval(function () { if (!paused && !document.hidden) show(i + 1); }, 6000); }
+    tk.querySelectorAll('[data-tk]').forEach(function (b) {
+      b.addEventListener('click', function () { show(i + Number(b.dataset.tk)); start(); });
+    });
+    tk.addEventListener('mouseenter', function () { paused = true; });
+    tk.addEventListener('mouseleave', function () { paused = false; });
+    tk.addEventListener('focusin', function () { paused = true; });
+    tk.addEventListener('focusout', function () { paused = false; });
+    start();
+  }
+
   function secRead() {
     return '<section class="hsec anim"><div class="wrap">' +
       '<div class="k">' + t('Cómo leemos un espectro', 'How we read a spectrum') + '</div><h2 class="big">' + t('Del espectro al resultado', 'From spectrum to result') + '</h2>' +
@@ -444,7 +487,7 @@
       '</div><div class="logo">' + logos() +
       '<p class="logo-cap">' + t('Equipo MALDI-TOF para la Identificación<br>de Resistencia Antimicrobiana', 'MALDI-TOF team for the identification<br>of antimicrobial resistance') + '</p>' +
       '</div></div>' + fullSpectrum(110, 11) + '</div>' +
-      secRead() + secResearch() + secPubs() + secTools() + secAwards() + secFinale();
+      secTicker() + secRead() + secResearch() + secPubs() + secTools() + secAwards() + secFinale();
   };
 
   render.about = function () {
@@ -761,7 +804,11 @@
           (d.does ? '<div class="does"><b>' + t('Qué se puede hacer', 'What you can do') + '</b><ul>' + d.does.map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('') + '</ul></div>' : '') +
           '<div class="au">' + esc(x.authors) + '</div>' +
           '<div class="foot">' + toolStatus(x) + (x.doi ? doiLink(x.doi) : '') +
-          (x.links || []).map(function (l) { return '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label[lang]) + ' ↗</a>'; }).join('') +
+          (x.links && x.links.length ? '<div class="tlinks">' + x.links.map(function (l) {
+            var dl = /\/download\//.test(l.href);
+            var ico = dl ? '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/>' : '<path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/>';
+            return '<a class="tbtn" href="' + esc(l.href) + '"' + (dl ? '' : ' target="_blank" rel="noopener"') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + ico + '</svg>' + esc(l.label[lang]) + '</a>';
+          }).join('') + '</div>' : '') +
           '</div></article>';
       }).join('') + '</div>' +
       '<p class="note">' + t('Son herramientas de investigación: ninguna reemplaza los métodos de referencia.', 'These are research tools: none replaces reference methods.') + '</p>' +
@@ -896,6 +943,7 @@
       observers.push(ao);
     } else main.querySelectorAll('.anim').forEach(function (el) { el.classList.add('in'); });
     initFinale(main);
+    initTicker(main);
     initExplorable(main);
     initPubs(main);
   }
