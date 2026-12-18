@@ -224,35 +224,37 @@
       '<a class="tk-k" href="' + go('news') + '">' + t('Novedades', 'News') + '</a>' +
       '<div class="tk-view">' + MT_NEWS.map(function (n, i) {
         return '<a class="tk-item' + (i ? '' : ' on') + '" href="' + go('news') + '"' + (i ? ' aria-hidden="true" tabindex="-1"' : '') + '>' +
+          newsFig(n.tag) +
           '<span class="chip">' + esc(lang === 'en' ? NEWS_TAG_EN[n.tag] || n.tag : n.tag) + '</span>' +
           '<span class="tk-d">' + esc(fmtFecha(n.date)) + '</span><span class="tk-t">' + esc(n[lang].t) + '</span></a>';
       }).join('') + '</div>' +
       '<div class="tk-nav"><span class="tk-n">1/' + MT_NEWS.length + '</span>' +
       '<button type="button" class="tk-b" data-tk="-1" aria-label="' + t('Novedad anterior', 'Previous news') + '">‹</button>' +
       '<button type="button" class="tk-b" data-tk="1" aria-label="' + t('Novedad siguiente', 'Next news') + '">›</button></div>' +
-      '</div></div>';
+      '</div><div class="tk-prog" aria-hidden="true"><i></i></div></div>';
   }
-  var tkTimer = null;
   function initTicker(main) {
-    clearInterval(tkTimer);
     var tk = main.querySelector('.ticker');
     if (!tk) return;
-    var items = tk.querySelectorAll('.tk-item'), n = items.length, i = 0, paused = false;
+    // El paso a la siguiente lo marca la línea de progreso: al terminar su animación (5 s) avanza; con el puntero encima se detiene.
+    var items = tk.querySelectorAll('.tk-item'), n = items.length, i = 0, bar = tk.querySelector('.tk-prog i');
+    function restart() { bar.classList.remove('run'); void bar.offsetWidth; if (n > 1) bar.classList.add('run'); }
     function show(k) {
       items[i].classList.remove('on'); items[i].setAttribute('aria-hidden', 'true'); items[i].tabIndex = -1;
       i = (k + n) % n;
       items[i].classList.add('on'); items[i].removeAttribute('aria-hidden'); items[i].removeAttribute('tabindex');
       tk.querySelector('.tk-n').textContent = (i + 1) + '/' + n;
+      restart();
     }
-    function start() { clearInterval(tkTimer); if (n > 1) tkTimer = setInterval(function () { if (!paused && !document.hidden) show(i + 1); }, 6000); }
+    bar.addEventListener('animationend', function () { show(i + 1); });
     tk.querySelectorAll('[data-tk]').forEach(function (b) {
-      b.addEventListener('click', function () { show(i + Number(b.dataset.tk)); start(); });
+      b.addEventListener('click', function () { show(i + Number(b.dataset.tk)); });
     });
-    tk.addEventListener('mouseenter', function () { paused = true; });
-    tk.addEventListener('mouseleave', function () { paused = false; });
-    tk.addEventListener('focusin', function () { paused = true; });
-    tk.addEventListener('focusout', function () { paused = false; });
-    start();
+    tk.addEventListener('mouseenter', function () { tk.classList.add('paused'); });
+    tk.addEventListener('mouseleave', function () { tk.classList.remove('paused'); });
+    tk.addEventListener('focusin', function () { tk.classList.add('paused'); });
+    tk.addEventListener('focusout', function () { tk.classList.remove('paused'); });
+    restart();
   }
 
   function secRead() {
